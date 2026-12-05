@@ -1,0 +1,37 @@
+PAKET TEMAN BERTUMBUH (aplikasi web yang bisa dipasang di HP)
+
+ISI PAKET
+- index.html          : aplikasinya
+- manifest.webmanifest, sw.js, icon-*.png, apple-touch-icon.png : agar bisa dipasang dan jalan offline
+- panduan.html        : panduan untuk pembeli (kontak WhatsApp sudah terisi)
+- privasi.html        : kebijakan privasi (kontak WhatsApp sudah terisi)
+
+SEBELUM DIUNGGAH
+1. Kontak sudah terisi. Jangan ganti nama berkas apa pun.
+
+CARA MENAYANGKAN (GRATIS) - pilih satu
+A. Netlify (paling mudah)
+   1. Daftar di netlify.com.
+   2. Cari fitur "Deploy manually" / "Netlify Drop", lalu seret SELURUH isi folder ini (bukan zip).
+   3. Kamu akan mendapat alamat web. Alamatnya bisa diganti nama di pengaturan situs.
+B. GitHub Pages atau Cloudflare Pages: unggah semua berkas ini ke satu repositori/proyek dan aktifkan Pages.
+(Tampilan situs-situs ini bisa berubah. Ikuti petunjuk terbaru di situsnya.)
+
+SETELAH TAYANG, UJI DULU DI HP
+1. Buka alamatnya di Chrome. Pilih bahasa dan lewati panduan awal.
+2. Menu titik tiga > Instal aplikasi. Pastikan ikon tunas muncul di layar utama.
+3. Matikan internet, buka aplikasinya: harus tetap terbuka.
+4. Tulis satu catatan, Riwayat > Simpan file, lalu coba pulihkan dari file itu.
+
+SAAT MENJUAL (Lynk/Gumroad)
+- Produk yang dikirim ke pembeli: alamat web aplikasi + alamat panduan.html.
+- Tulis deskripsi jujur: alat bantu mengatur diri, bukan terapi atau pengobatan.
+- Kalau nanti aplikasi diperbarui: unggah ulang berkas ke hosting yang sama. Pembeli otomatis dapat versi baru saat membuka aplikasi dengan internet.
+- Cek aturan dan biaya terbaru platform penjualan langsung di situsnya.
+
+CATATAN PENTING
+- Data pembeli tersimpan hanya di HP mereka. Jelaskan pentingnya Simpan file cadangan.
+- Pengingat hanya muncul saat aplikasi terbuka.
+- iPhone: pasang lewat Safari (Bagikan > Tambah ke Layar Utama). Uji dulu di iPhone sungguhan sebelum menulis "mendukung iPhone" di halaman jualan. Ingatkan pembeli iPhone rajin cadangan.
+- Aplikasi mengingatkan cadangan tiap 2 minggu dan memberi peringatan jika penyimpanan penuh.
+- Minta guru/ustadzah memeriksa teks Arab, arti, dan sumber dzikir/doa sebelum dijual.

@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teman Bertumbuh</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f7a78">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bertumbuh">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<style>
+:root{--bg:#edf2f3;--card:#fff;--tx:#1f2a33;--mu:#64727c;--ac:#2f7a78;--ac2:#dcecea;--bd:#d6e0e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a1d;--card:#1e272b;--tx:#e8eef0;--mu:#93a3ab;--ac:#6fc1bd;--ac2:#22393a;--bd:#2f3d43;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a1d;--card:#1e272b;--tx:#e8eef0;--mu:#93a3ab;--ac:#6fc1bd;--ac2:#22393a;--bd:#2f3d43;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.5 Nunito,ui-rounded,system-ui,sans-serif;padding-bottom:84px}
+main{max-width:520px;margin:0 auto;padding:18px 16px}
+h1{font-size:26px;font-weight:800;margin:4px 0 2px}
+h2{font-size:17px;font-weight:800;margin:0 0 8px}
+p{margin:0 0 8px}
+.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin:14px 0}
+.hero{background:var(--ac);color:var(--fg,#fff);border-radius:22px;padding:18px;margin:12px 0}
+.hero p{margin:0;font-size:14px;opacity:.9}
+.row{display:flex;gap:8px;align-items:center;margin-top:10px}
+.row>input{flex:1}
+input[type=text],input[type=search],textarea{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin-top:8px}
+.row>input{margin-top:0}
+textarea{min-height:84px;resize:vertical}
+select{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin-top:8px}
+a{color:var(--ak);font-weight:600}
+.two{display:flex;gap:8px}
+.qt{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.4)}
+.qt p{font-size:15px;margin:6px 0;opacity:1}
+.qt .qs{font-size:13px;opacity:.85}
+.ar{font-size:22px;line-height:2;text-align:center}
+.dots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.dot{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;border:3px solid transparent}
+.dot.on{border-color:var(--tx)}
+.fig{display:block;width:100%;max-height:190px;background:var(--bg);border-radius:12px;margin:8px 0}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 16px;background:var(--ac);color:var(--fg,#fff);cursor:pointer;min-height:44px}
+button.g{background:var(--ac2);color:var(--tx)}
+button.x{background:transparent;color:var(--mu);padding:8px 12px;min-height:40px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.it{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--bd)}
+.it:first-of-type{border-top:0}
+.it label{flex:1;display:flex;gap:12px;align-items:center;cursor:pointer}
+.it.done span{text-decoration:line-through;color:var(--mu)}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--ac);flex:none}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts button{flex:1;min-width:48px;padding:10px 4px;background:var(--bg);color:var(--tx);border:2px solid transparent}
+.opts button.on{border-color:var(--ac);background:var(--ac2);color:var(--tx)}
+.big{font-size:40px;font-weight:800;text-align:center;margin:6px 0}
+.tip{background:var(--ac2);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+.ws{display:flex;gap:8px;justify-content:center;margin-top:6px}
+details{border-top:1px solid var(--bd);padding:10px 0}
+summary{font-weight:600;cursor:pointer}
+pre{white-space:pre-wrap;font:inherit;margin:8px 0}
+nav{position:fixed;left:0;right:0;bottom:0;overflow-x:auto;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1 0 auto;min-width:56px;background:transparent;color:var(--mu);font-size:11px;padding:8px 2px;border-radius:10px}
+nav button.on{color:var(--ak);background:var(--ac2)}
+input[type=password],input[type=time]{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin-top:8px}
+.it input[type=time]{width:110px;margin:0;padding:8px 10px}
+.row>input[type=time]{width:auto;flex:1;margin:0}
+.pb{height:10px;border-radius:6px;background:var(--bd);overflow:hidden;margin:6px 0}
+.pb>i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.pb.over>i{background:#d08a5b}
+#rbar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ac2);border-bottom:1px solid var(--bd);padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+#rbar:empty{display:none}
+.rbi{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.rbi>span{flex:1;min-width:140px}
+select{margin-top:8px}
+/*tg*/.it.tg.done span{text-decoration:none;color:inherit}
+input[type=file]{width:100%;margin-top:6px;font:inherit;color:var(--tx)}
+
+/* ===== Tampilan premium ===== */
+body{font-family:Nunito,ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);background-image:linear-gradient(180deg,var(--ac2) 0,transparent 280px);background-repeat:no-repeat;padding-bottom:104px;-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+main{padding:22px 18px}
+h1{font-family:ui-serif,Georgia,"Iowan Old Style","Times New Roman",serif;font-weight:600;font-size:28px;letter-spacing:-.01em;line-height:1.2;margin:6px 0 6px}
+h2{font-size:15px;font-weight:800;letter-spacing:.02em;margin:0 0 10px}
+.mu{line-height:1.5}
+.card{border:1px solid color-mix(in srgb,var(--bd) 55%,transparent);border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 1px 2px rgba(16,40,44,.04),0 14px 34px -18px rgba(16,40,44,.28);animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+.card:nth-of-type(2){animation-delay:.04s}.card:nth-of-type(3){animation-delay:.08s}.card:nth-of-type(4){animation-delay:.12s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,var(--ac) 0%,color-mix(in srgb,var(--ac) 62%,#06161a) 100%);border-radius:28px;padding:26px 22px;margin:8px 0 6px;box-shadow:0 18px 40px -20px color-mix(in srgb,var(--ac) 70%,#000)}
+.hero::before{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)}
+.hero::after{content:"";position:absolute;left:-40px;bottom:-90px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+.hero>*{position:relative;z-index:1}
+.hero h1{font-size:26px;font-weight:600;color:inherit;margin:0 0 6px}
+.hero p{font-size:14px;opacity:.88;line-height:1.5}
+.qt{border-top:1px solid rgba(255,255,255,.28);margin-top:16px;padding-top:14px}
+.qt p{font-family:ui-serif,Georgia,"Times New Roman",serif;font-style:italic;font-size:16px;line-height:1.55}
+button{border-radius:16px;font-weight:700;letter-spacing:.01em;box-shadow:0 1px 1px rgba(16,40,44,.08),0 6px 14px -8px color-mix(in srgb,var(--ac) 75%,#000);transition:transform .12s ease,filter .15s ease,box-shadow .15s ease}
+button:active{transform:scale(.97)}
+button:hover{filter:brightness(1.05)}
+button.g{box-shadow:none;background:var(--ac2)}
+button.x{box-shadow:none;filter:none}
+input[type=text],input[type=search],input[type=password],input[type=time],textarea,select{border-radius:14px;background:color-mix(in srgb,var(--bg) 70%,var(--card));border:1.5px solid color-mix(in srgb,var(--bd) 80%,transparent);padding:13px 15px;transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.it{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent)}
+.opts button{border-radius:16px;background:color-mix(in srgb,var(--bg) 75%,var(--card));box-shadow:none}
+.opts button.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 18%,transparent)}
+.tip{border-radius:16px;border-left:4px solid var(--ac);padding:12px 14px;line-height:1.5}
+.big{font-family:ui-serif,Georgia,serif;font-weight:600;letter-spacing:.02em}
+details{border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent)}
+nav{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));border:1px solid color-mix(in srgb,var(--bd) 60%,transparent);border-radius:26px;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(16px);backdrop-filter:saturate(1.4) blur(16px);box-shadow:0 18px 40px -14px rgba(16,40,44,.38);padding:6px;scrollbar-width:none;max-width:560px;margin:0 auto}
+nav::-webkit-scrollbar{display:none}
+nav button{box-shadow:none;border-radius:20px;font-size:11px;font-weight:700;padding:8px 6px;min-width:60px}
+nav button div{font-size:21px;line-height:1.2;margin-bottom:1px}
+nav button.on{background:var(--ac);color:var(--fg,#fff)}
+nav button:hover{filter:none}
+.pb{height:12px;border-radius:8px}.pb>i{border-radius:8px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 65%,#fff))}
+.logo{display:block;width:88px;height:88px;margin:4px auto 14px;border-radius:24px;box-shadow:0 16px 30px -12px rgba(0,0,0,.45)}
+#rbar{border-radius:0 0 22px 22px;box-shadow:0 12px 30px -14px rgba(16,40,44,.4)}
+nav:empty{display:none}
+@media (prefers-reduced-motion:reduce){.card{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var S={days:{},ideas:[],tab:'hari',log:[],tl:[],sy:[],fn:[],yt:[],kc:{in:[],out:[]},dy:[],bk:[],ow:[],ol:[],th:'hijau',lg:'id',wo:{},pw:{},rt:[],pr:0,loc:null,rm:[{id:1,t:'Dzikir pagi',h:'05:30',on:1},{id:2,t:'Dzikir petang',h:'16:30',on:1},{id:3,t:'Catat mood dan syukur',h:'20:00',on:1},{id:4,t:'Jadwal bersih-bersih',h:'09:00',on:1}],rf:{},sh:[],bg:{},sv:[],pin:null,ab:1,ib:[{id:1,t:'Dzikir pagi'},{id:2,t:'Dzikir petang'}],sc:{},rc:[]};
+try{var r=localStorage.getItem('teman-harian-v1');if(r){S=Object.assign(S,JSON.parse(r))}}catch(e){}
+var svFail=false;
+function save(){try{localStorage.setItem('teman-harian-v1',JSON.stringify(S));if(svFail){svFail=false;try{render()}catch(e){}}}catch(e){if(!svFail){svFail=true;try{render()}catch(e2){}}}try{schedBk()}catch(e){}}
+function two(n){return String(n).padStart(2,'0')}
+function key(){var d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())}
+function now(){var t=new Date();return two(t.getHours())+':'+two(t.getMinutes())}
+function day(){var k=key(),d=S.days[k]||(S.days[k]={top:[],win:'',pg:0});if(!d.ib)d.ib={};if(!d.rh)d.rh={};if(!d.dz)d.dz={};if(!d.rd)d.rd={};if(!d.pc)d.pc={};if(!d.oc)d.oc={};return d}
+function active(d){return d.top.length||d.win||d.pg||(d.ib&&Object.keys(d.ib).length)||(d.rh&&Object.keys(d.rh).length)||(d.dz&&Object.keys(d.dz).length)||(d.rd&&Object.keys(d.rd).length)||(d.pc&&Object.keys(d.pc).length)||(d.oc&&Object.keys(d.oc).length)||d.one}
+function muncul(){var o={};for(var k in S.days){if(active(S.days[k]))o[k]=1}S.log.forEach(function(x){o[x.k]=1});return Object.keys(o).length}
+var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var MOODS=[['😞','Berat'],['😕','Kurang enak'],['😐','Biasa'],['🙂','Baik'],['😊','Senang']];
+var ENS=[['🪫','Rendah'],['🔋','Sedang'],['⚡','Tinggi']];
+var TIPS=['Energi rendah: pilih satu tugas paling kecil, atau istirahat dulu. Itu sudah cukup.','Energi sedang: kerjakan satu prioritas selama 15 menit, lalu lihat rasanya.','Energi tinggi: pakai untuk tugas yang paling kamu hindari, lalu berhenti saat selesai.'];
+var SUR='Al-Fatihah:7|Al-Baqarah:286|Ali Imran:200|An-Nisa:176|Al-Maidah:120|Al-An’am:165|Al-A’raf:206|Al-Anfal:75|At-Taubah:129|Yunus:109|Hud:123|Yusuf:111|Ar-Ra’d:43|Ibrahim:52|Al-Hijr:99|An-Nahl:128|Al-Isra:111|Al-Kahf:110|Maryam:98|Taha:135|Al-Anbiya:112|Al-Hajj:78|Al-Mu’minun:118|An-Nur:64|Al-Furqan:77|Asy-Syu’ara:227|An-Naml:93|Al-Qasas:88|Al-Ankabut:69|Ar-Rum:60|Luqman:34|As-Sajdah:30|Al-Ahzab:73|Saba:54|Fatir:45|Ya-Sin:83|As-Saffat:182|Sad:88|Az-Zumar:75|Ghafir:85|Fussilat:54|Asy-Syura:53|Az-Zukhruf:89|Ad-Dukhan:59|Al-Jasiyah:37|Al-Ahqaf:35|Muhammad:38|Al-Fath:29|Al-Hujurat:18|Qaf:45|Adz-Dzariyat:60|At-Tur:49|An-Najm:62|Al-Qamar:55|Ar-Rahman:78|Al-Waqi’ah:96|Al-Hadid:29|Al-Mujadilah:22|Al-Hasyr:24|Al-Mumtahanah:13|As-Saff:14|Al-Jumu’ah:11|Al-Munafiqun:11|At-Taghabun:18|At-Talaq:12|At-Tahrim:12|Al-Mulk:30|Al-Qalam:52|Al-Haqqah:52|Al-Ma’arij:44|Nuh:28|Al-Jinn:28|Al-Muzzammil:20|Al-Muddassir:56|Al-Qiyamah:40|Al-Insan:31|Al-Mursalat:50|An-Naba:40|An-Nazi’at:46|Abasa:42|At-Takwir:29|Al-Infitar:19|Al-Mutaffifin:36|Al-Insyiqaq:25|Al-Buruj:22|At-Tariq:17|Al-A’la:19|Al-Gasyiyah:26|Al-Fajr:30|Al-Balad:20|Asy-Syams:15|Al-Lail:21|Ad-Duha:11|Al-Insyirah:8|At-Tin:8|Al-Alaq:19|Al-Qadr:5|Al-Bayyinah:8|Az-Zalzalah:8|Al-Adiyat:11|Al-Qari’ah:11|At-Takasur:8|Al-Asr:3|Al-Humazah:9|Al-Fil:5|Quraisy:4|Al-Ma’un:7|Al-Kausar:3|Al-Kafirun:6|An-Nasr:3|Al-Lahab:5|Al-Ikhlas:4|Al-Falaq:5|An-Nas:6'.split('|').map(function(x){var p=x.split(':');return {n:p[0],a:+p[1]}});
+var JUZ=['1:1','2:142','2:253','3:93','4:24','4:148','5:82','6:111','7:88','8:41','9:93','11:6','12:53','15:1','17:1','18:75','21:1','23:1','25:21','27:56','29:46','33:31','36:22','39:32','41:47','46:1','51:31','58:1','67:1','78:1'];
+var timer=null,left=0,tm=0,te=0,nt='',sd=new Date().getDay(),ts=1;
+function sapa(){var h=new Date().getHours();return h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam'}
+function fmt(s){return two(Math.floor(s/60))+':'+two(s%60)}
+function add(ph,id,a){return '<div class="row"><input type="text" id="'+id+'" placeholder="'+ph+'" maxlength="100"><button data-a="'+a+'">Tambah</button></div>'}
+function itemT(on,a,i,t){return item(on,a,i,t).replace('<div class="it','<div class="it tg')}
+function item(on,a,i,t,del){return '<div class="it'+(on?' done':'')+'"><label><input type="checkbox" data-a="'+a+'" data-i="'+i+'"'+(on?' checked':'')+'><span>'+esc(t)+'</span></label>'+(del?'<button class="x" data-a="'+del+'" data-i="'+i+'" aria-label="Hapus">✕</button>':'')+'</div>'}
+
+function vHari0(){
+  var d=day(),h='<div class="hero"><h1>'+sapa()+'</h1><p>Kamu sudah hadir '+muncul()+' hari. Hari yang bolong tidak menghapus apa pun.</p>'+quote()+'</div>';
+  h+='<div class="card"><h2>Mood dan energi sekarang</h2><div class="opts">';
+  MOODS.forEach(function(m,i){h+='<button class="'+(tm===i+1?'on':'')+'" data-a="mood" data-i="'+(i+1)+'" aria-label="'+m[1]+'">'+m[0]+'</button>'});
+  h+='</div><div class="opts" style="margin-top:8px">';
+  ENS.forEach(function(m,i){h+='<button class="'+(te===i+1?'on':'')+'" data-a="en" data-i="'+(i+1)+'">'+m[0]+' '+m[1]+'</button>'});
+  h+='</div><div class="row"><input type="text" id="mn" placeholder="Catatan singkat (boleh kosong)" maxlength="120" value="'+esc(nt)+'"><button data-a="lg">Catat</button></div>';
+  var td=S.log.filter(function(x){return x.k===key()});
+  td.forEach(function(x){h+='<div class="it"><span style="flex:1"><b>'+x.w+'</b> '+(x.m?MOODS[x.m-1][0]:'')+' '+(x.e?ENS[x.e-1][0]:'')+(x.t?' '+esc(x.t):'')+'</span><button class="x" data-a="dl" data-i="'+S.log.indexOf(x)+'" aria-label="Hapus">✕</button></div>'});
+  var last=td[td.length-1];if(last&&last.e)h+='<div class="tip">'+TIPS[last.e-1]+'</div>';
+  h+='</div><div class="card"><h2>Tiga hal utama hari ini</h2>';
+  d.top.forEach(function(t,i){h+=item(t.d,'tt',i,t.t,'dt')});
+  if(d.top.length<3)h+=add('Tulis satu tugas kecil','ti','at');
+  else if(d.top.every(function(t){return t.d}))h+='<div class="tip">Semua selesai. Kamu boleh istirahat.</div>';
+  h+='</div><div class="card"><h2>Timer fokus</h2><div class="big" id="tm">'+(timer?fmt(left):'--:--')+'</div><div class="ws"><button class="g" data-a="tmr" data-i="10">10 menit</button><button class="g" data-a="tmr" data-i="15">15 menit</button><button class="x" data-a="tms">Berhenti</button></div><p class="mu" style="text-align:center;margin-top:8px">Cukup mulai. Berhenti kapan saja tidak apa-apa.</p></div>';
+  h+='<div class="card"><h2>Hal yang aku syukuri hari ini</h2>'+add('Misalnya: anak-anak sehat','si','asy');
+  S.sy.slice().reverse().slice(0,15).forEach(function(x,j){var i=S.sy.length-1-j;h+='<div class="it"><span style="flex:1">'+esc(x.t)+'<br><span class="mu">'+x.h+', '+x.w+'</span></span><button class="x" data-a="dsy" data-i="'+i+'" aria-label="Hapus">✕</button></div>'});
+  h+='</div>';
+  return h;
+}
+function vIde(){
+  var h='<h1>Ide dadakan</h1><p class="mu">Tulis cepat, waktunya tercatat otomatis.</p><div class="card">'+add('Apa yang terlintas?','ii','ai')+'</div>';
+  if(!S.ideas.length)return h+'<div class="card mu">Belum ada ide. Tulis apa saja yang terlintas, lalu lanjutkan harimu.</div>';
+  h+='<div class="card">';
+  S.ideas.slice().reverse().forEach(function(x,j){var i=S.ideas.length-1-j;h+='<div class="it"><span style="flex:1">'+esc(x.t)+'<br><span class="mu">'+x.w+'</span></span><button class="x" data-a="di" data-i="'+i+'" aria-label="Hapus">✕</button></div>'});
+  return h+'</div>';
+}
+function vResep(){
+  var h='<h1>Resep</h1><p class="mu">Simpan resep yang ingin kamu masak lagi.</p>'+vBelanja()+'<div class="card"><h2>Resep baru</h2><input type="text" id="rn" placeholder="Nama masakan" maxlength="80"><textarea id="rb" placeholder="Bahan-bahan"></textarea><textarea id="rc" placeholder="Cara membuat"></textarea><div class="ws"><button data-a="ar" style="width:100%">Simpan resep</button></div></div>';
+  if(!S.rc.length)return h+'<div class="card mu">Belum ada resep. Resep pertamamu bisa dimulai dari masakan yang paling sering kamu buat.</div>';
+  h+='<div class="card">';
+  h+=srch(0,'Cari resep: nama atau bahan');S.rc.forEach(function(x,i){h+='<details data-s="'+esc((x.n+' '+x.b+' '+x.c).toLowerCase())+'"><summary>'+esc(x.n)+'</summary><b>Bahan</b><pre>'+esc(x.b)+'</pre><b>Cara</b><pre>'+esc(x.c)+'</pre><button class="g" data-a="rsh" data-i="'+i+'">Tambah bahan ke daftar belanja</button> <button class="x" data-a="dr" data-i="'+i+'">Hapus resep</button></details>'});
+  return h+'</div>';
+}
+function vIbadah(){
+  var d=day(),h='<h1>Ibadah</h1><p class="mu">Atur daftarmu sendiri. Sedikit tapi terus lebih baik daripada target besar yang membuat lelah.</p>'+vSalat()+'<div class="card"><h2>Amalan harian</h2>';
+  S.ib.forEach(function(x){h+=item(d.ib[x.id],'ib',x.id,x.t,'dib')});
+  h+=add('Tambah amalan, misalnya dzikir setelah salat','ni','aib')+'</div>';
+  var tot=0,hr=0;for(var k in S.days){tot+=S.days[k].pg||0;if(S.days[k].pg>0)hr++}
+  h+='<div class="card"><h2>Tilawah Al-Quran</h2><p class="mu">Halaman yang kamu baca hari ini</p><div class="ws" style="align-items:center"><button class="g" data-a="pg" data-i="-1" aria-label="Kurangi">−</button><div class="big" style="margin:0 18px">'+d.pg+'</div><button data-a="pg" data-i="1" aria-label="Tambah">+</button></div><div class="tip">Total '+tot+' halaman dalam '+hr+' hari tilawah. Satu ayat pun dihitung.</div>';
+  h+='<h2 style="margin-top:16px">Catat bacaanmu</h2><select id="ts" aria-label="Surat">';
+  SUR.forEach(function(x,i){h+='<option value="'+(i+1)+'"'+(ts===i+1?' selected':'')+'>'+(i+1)+'. '+x.n+' ('+x.a+' ayat)</option>'});
+  h+='</select><div class="two"><input type="text" inputmode="numeric" id="af" placeholder="Dari ayat"><input type="text" inputmode="numeric" id="at2" placeholder="Sampai ayat"></div><div class="row"><button data-a="tl" style="width:100%">Catat tilawah</button></div>';
+  S.tl.slice().reverse().slice(0,20).forEach(function(x,j){var i=S.tl.length-1-j;h+='<div class="it"><span style="flex:1"><b>'+x.h+', '+x.w+'</b><br>'+SUR[x.s-1].n+' ayat '+(x.f===x.u?x.f:x.f+'-'+x.u)+'</span><button class="x" data-a="dtl" data-i="'+i+'" aria-label="Hapus">✕</button></div>'});
+  h+='</div>';
+  h+=vQotd();
+  h+='<div class="card"><h2>Kajian favorit</h2><p class="mu">Simpan tautan YouTube kajian, lalu ketuk untuk membukanya langsung di YouTube.</p>';
+  if(S.yt.length)h+=srch(0,'Cari kajian: judul atau tautan');
+  S.yt.forEach(function(x,i){h+='<div class="it" data-s="'+esc((x.t+' '+x.u+' '+(x.n||'')).toLowerCase())+'"><span style="flex:1"><a href="'+esc(x.u)+'" target="_blank" rel="noopener">▶ '+esc(x.t)+'</a>'+(x.n?'<br><span class="mu" style="white-space:pre-wrap">'+esc(x.n)+'</span>':'')+'<details><summary class="mu">Catatan materi</summary><textarea id="yk'+i+'" maxlength="1500" placeholder="Tulis poin penting atau kutipan isi kajian" style="min-height:80px">'+esc(x.n||'')+'</textarea><div class="row"><button class="g" data-a="ykn" data-i="'+i+'" style="width:100%">Simpan catatan</button></div></details></span><button class="x" data-a="dyt" data-i="'+i+'" aria-label="Hapus">✕</button></div>'});
+  h+='<div class="two"><input type="text" id="yn" placeholder="Judul kajian atau nama ustaz" maxlength="100"></div><textarea id="yc" maxlength="1500" placeholder="Catatan materi kajian (opsional)" style="min-height:70px"></textarea><div class="row"><input type="text" id="yu" placeholder="Tempel tautan YouTube" maxlength="300"><button data-a="ay">Simpan</button></div>';
+  if(yerr)h+='<div class="tip">Tautan harus diawali https://. Salin dari YouTube lalu tempel di sini.</div>';
+  h+='</div>';
+  h+='<div class="card"><h2>Baca Al-Qur’an 30 juz</h2><p class="mu">Teks Arab dan terjemahan dibuka di Quran.com mulai dari awal tiap juz. Untuk Arab, latin, dan terjemahan Indonesia, ada juga situs resmi <a href="https://quran.kemenag.go.id" target="_blank" rel="noopener">Quran Kemenag</a>.</p>';
+  JUZ.forEach(function(j,i){var p=j.split(':');h+='<div class="it"><span style="flex:1">Juz '+(i+1)+'<br><span class="mu">Mulai '+SUR[p[0]-1].n+' ayat '+p[1]+'</span></span><a href="https://quran.com/'+p[0]+':'+p[1]+'" target="_blank" rel="noopener">Buka</a></div>'});
+  h+='</div>';
+  return h;
+}
+function vRumah(){
+  var d=day(),t=new Date().getDay(),h='<h1>Rumah</h1><p class="mu">Jadwal bersih-bersih yang kamu atur sendiri per hari.</p><div class="card"><h2>Hari ini ('+HARI[t]+')</h2>';
+  var L=S.sc[t]||[];
+  if(!L.length)h+='<p class="mu">Belum ada jadwal untuk hari ini. Atur di bawah.</p>';
+  L.forEach(function(x){h+=item(d.rh[x.id],'rh',x.id,x.t)});
+  h+='<div class="tip">Setel timer 10 menit. Kalau belum selesai, hentikan saja. Sudah mulai itu sudah menang.</div></div>';
+  h+='<div class="card"><h2>Atur jadwal mingguan</h2><div class="opts">';
+  HARI.forEach(function(n,i){h+='<button class="'+(sd===i?'on':'')+'" data-a="sd" data-i="'+i+'">'+n.slice(0,3)+'</button>'});
+  h+='</div><p class="mu" style="margin-top:10px">Tugas hari '+HARI[sd]+'</p>';
+  (S.sc[sd]||[]).forEach(function(x){h+='<div class="it"><span style="flex:1">'+esc(x.t)+'</span><button class="x" data-a="dsc" data-i="'+x.id+'" aria-label="Hapus">✕</button></div>'});
+  return h+add('Misalnya: nyapu','ns','asc')+'</div>';
+}
+var CIN=['Nafkah suami','Usaha atau konten','Hadiah','Lainnya'],COUT=['Belanja dapur','Tagihan rumah','Anak dan keluarga','Transportasi','Sedekah dan infak','Lainnya'],fj='out',yerr=false;
+function rp(n){return 'Rp'+Number(n).toLocaleString('id-ID')}
+function dstr(){var t=new Date();return t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear()}
+function vUang0(){
+  var mo=key().slice(0,7),inn=0,out=0,h='<h1>Keuangan</h1><p class="mu">Catat pemasukan dan pengeluaran. Cukup dicatat dan dilihat, tanpa menghakimi.</p>';
+  S.fn.forEach(function(x){if(x.k.slice(0,7)===mo){if(x.j==='in')inn+=x.a;else out+=x.a}});
+  h+='<div class="card"><h2>Bulan ini</h2><div class="it"><span style="flex:1">Pemasukan</span><b>'+rp(inn)+'</b></div><div class="it"><span style="flex:1">Pengeluaran</span><b>'+rp(out)+'</b></div><div class="it"><span style="flex:1">Sisa</span><b>'+rp(inn-out)+'</b></div></div>';
+  h+='<div class="card"><h2>Catatan baru</h2><div class="opts"><button class="'+(fj==='in'?'on':'')+'" data-a="fj" data-i="in">Pemasukan</button><button class="'+(fj==='out'?'on':'')+'" data-a="fj" data-i="out">Pengeluaran</button></div><select id="fc" aria-label="Jenis">';
+  (fj==='in'?CIN:COUT).slice(0,-1).concat(S.kc[fj],['Lainnya']).forEach(function(c){h+='<option value="'+esc(c)+'">'+esc(c)+'</option>'});
+  h+='</select><div class="row"><input type="text" id="kn" placeholder="Jenis baru (misal: Arisan)" maxlength="30"><button class="g" data-a="ak">Tambah jenis</button></div>';
+  S.kc[fj].forEach(function(c,i){h+='<div class="it"><span style="flex:1">'+esc(c)+'</span><button class="x" data-a="dk" data-i="'+i+'" aria-label="Hapus jenis">✕</button></div>'});
+  h+='<div class="two"><input type="text" inputmode="numeric" id="fa" placeholder="Jumlah, misal 50000" maxlength="12"><input type="text" id="fm" placeholder="Catatan (boleh kosong)" maxlength="80"></div><div class="row"><button data-a="af" style="width:100%">Simpan</button></div></div>';
+  var ms={};S.fn.forEach(function(x){var m=x.k.slice(0,7),o=ms[m]||(ms[m]={i:0,o:0});if(x.j==='in')o.i+=x.a;else o.o+=x.a});
+  var mk=Object.keys(ms).sort().reverse();
+  if(mk.length){h+='<div class="card"><h2>Rekap per bulan</h2>';mk.forEach(function(m){h+='<div class="it"><span style="flex:1"><b>'+BLN[+m.slice(5)-1]+' '+m.slice(0,4)+'</b><br><span class="mu">Masuk '+rp(ms[m].i)+' · Keluar '+rp(ms[m].o)+'</span></span><b>'+rp(ms[m].i-ms[m].o)+'</b></div>'});h+='</div>'}
+  if(S.fn.length){h+='<div class="card"><h2>Riwayat</h2>';
+    S.fn.slice().reverse().slice(0,25).forEach(function(x,j){var i=S.fn.length-1-j;h+='<div class="it"><span style="flex:1">'+(x.j==='in'?'➕ ':'➖ ')+'<b>'+rp(x.a)+'</b> '+esc(x.c)+(x.m?'<br>'+esc(x.m):'')+'<br><span class="mu">'+x.h+', '+x.w+'</span></span><button class="x" data-a="dfn" data-i="'+i+'" aria-label="Hapus">✕</button></div>'});
+    h+='</div>'}
+  return h;
+}
+function vDoa(){
+  var h='<h1>Doa</h1><div class="card">'+srch(1,'Cari doa: judul atau isi')+'</div>'+doaSunnah()+doaPilihan()+'<p class="mu">Tempel doa tambahanmu sendiri di bawah, lengkap dengan Arab, latin, dan artinya. Tambah kapan saja.</p><div class="card"><h2>Doa baru</h2><input type="text" id="dn" placeholder="Judul, misal: Doa sebelum makan" maxlength="80"><textarea id="dt" placeholder="Tempel isi doa di sini" style="min-height:140px"></textarea><div class="row"><button data-a="ad" style="width:100%">Simpan doa</button></div></div>';
+  if(!S.dy.length)return h+'<div class="card mu">Belum ada doa. Tempel doa pertamamu di atas.</div>';
+  h+='<div class="card">';
+  S.dy.forEach(function(x,i){h+='<details data-s="'+esc((x.n+' '+x.t).toLowerCase())+'"><summary>'+esc(x.n)+'</summary><pre style="unicode-bidi:plaintext;font-size:18px;line-height:1.9">'+esc(x.t)+'</pre><button class="x" data-a="dd" data-i="'+i+'">Hapus doa</button></details>'});
+  return h+'</div>';
+}
+var TEMA={hijau:{n:'Hijau',l:['#2f7a78','#dcecea','#edf2f3','#d6e0e2'],d:['#6fc1bd','#22393a','#141a1d','#2f3d43']},biru:{n:'Biru',l:['#2f6fa8','#dbe8f4','#edf1f6','#d3deea'],d:['#7db4e6','#1f3345','#131a22','#2c3d4c']},ungu:{n:'Ungu',l:['#7a5aa6','#e8e0f3','#f1eef6','#ddd6e8'],d:['#b79be0','#2f2840','#1a1620','#3a3248']},mawar:{n:'Mawar',l:['#b5547a','#f5e0e8','#f7eef1','#ead6de'],d:['#e59aac','#3d2630','#1f1519','#4a3039']},cokelat:{n:'Cokelat',l:['#8a6a3f','#efe6d6','#f4f0e8','#e2d9c8'],d:['#d1b07a','#3a3223','#1c1813','#3f3727']},
+persik:{n:'Persik',l:['#e8a087','#fbe8e0','#fdf4ef','#f0dcd2','#3a2a22','#9c4f31'],d:['#e8a58d','#3d2c26','#1f1714','#4a362e','#2a1a14']},
+mint:{n:'Mint',l:['#8cc9b3','#e0f3ec','#f0f8f5','#d3e8df','#1f3a30','#2f6f5b'],d:['#86c9b0','#233a33','#131b18','#2c4038','#10241c']},
+langit:{n:'Langit',l:['#8fc1e8','#e1eefa','#f1f6fb','#d6e4f0','#1d3347','#2f6590'],d:['#8db9e0','#22364a','#131a20','#2c4053','#0f2030']},
+lavender:{n:'Lavender',l:['#b9a6e3','#ece6f8','#f5f2fb','#e0d8f0','#2f2548','#5f4a98'],d:['#b5a3df','#312a45','#181520','#403759','#1d1530']},
+madu:{n:'Madu',l:['#e6c76a','#fbf3d6','#fcf9ee','#eee4c3','#3d3210','#7a5f0c'],d:['#dcc272','#3a3320','#1a1810','#4a4126','#2c2508']}};
+function applyTema(){var el=document.documentElement,m=el.getAttribute('data-theme'),dk=m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches),t=(TEMA[S.th]||TEMA.hijau)[dk?'d':'l'],s=el.style;s.setProperty('--ac',t[0]);s.setProperty('--ac2',t[1]);s.setProperty('--bg',t[2]);s.setProperty('--bd',t[3]);s.setProperty('--fg',t[4]||(dk?'#0f1f20':'#fff'));s.setProperty('--ak',t[5]||t[0])}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTema)}catch(e){}
+function dots(){return Object.keys(TEMA).map(function(k){return '<button class="dot'+(S.th===k?' on':'')+'" data-a="th" data-i="'+k+'" aria-label="Warna '+TEMA[k].n+'" style="background:'+TEMA[k].l[0]+'"></button>'}).join('')}
+var QT=[
+{a:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',t:'Allah tidak membebani seseorang melainkan sesuai dengan kemampuannya.',s:'QS. Al-Baqarah: 286'},
+{a:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا',t:'Sesungguhnya bersama kesulitan ada kemudahan.',s:'QS. Al-Insyirah: 5'},
+{a:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',t:'Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.',s:'QS. Ar-Ra’d: 28'},
+{a:'وَلَا تَهِنُوا وَلَا تَحْزَنُوا',t:'Janganlah kamu merasa lemah dan jangan pula bersedih hati.',s:'QS. Ali Imran: 139'},
+{a:'وَمَنْ يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',t:'Siapa yang bertawakal kepada Allah, niscaya Allah mencukupkan keperluannya.',s:'QS. At-Talaq: 3'},
+{t:'Amalan yang paling dicintai Allah adalah yang paling terus-menerus dikerjakan, walaupun sedikit.',s:'HR. Bukhari dan Muslim'},
+{t:'Permudahlah dan jangan mempersulit, berilah kabar gembira dan jangan membuat orang lari.',s:'HR. Bukhari dan Muslim'},
+{t:'Senyummu di hadapan saudaramu adalah sedekah.',s:'HR. Tirmidzi'},
+{t:'Sebaik-baik kalian adalah orang yang belajar Al-Qur’an dan mengajarkannya.',s:'HR. Bukhari'},
+{t:'Barang siapa tidak berterima kasih kepada manusia, ia belum bersyukur kepada Allah.',s:'HR. Abu Dawud dan Tirmidzi'},
+{t:'Tidaklah seorang mukmin ditimpa lelah, sakit, sedih, atau gundah, bahkan duri yang menusuknya, melainkan Allah menghapus sebagian kesalahannya dengan itu.',s:'HR. Bukhari dan Muslim (makna hadits)'},
+{t:'Kita tidak naik ke level target kita, kita jatuh ke level sistem kita.',s:'James Clear, Atomic Habits (inti gagasan)'},
+{t:'Perjalanan seribu mil dimulai dari satu langkah.',s:'Lao Tzu, Tao Te Ching'},
+{t:'Perlakukan dirimu dengan kebaikan yang sama seperti kepada sahabat saat kamu gagal.',s:'Kristin Neff, peneliti self-compassion (inti gagasan)'},
+{t:'Mulailah dari kebiasaan yang sangat kecil, lalu biarkan tumbuh.',s:'BJ Fogg, Tiny Habits (inti gagasan)'}];
+var qi=Math.floor(Date.now()/60000);
+var DOA0=[];
+function doaPilihan(){if(!DOA0.length)return '';var h='<div class="card"><h2>Doa pilihan</h2>';DOA0.forEach(function(x){h+='<details data-s="'+esc((x[0]+' '+x[1]+' '+x[2]+' '+x[3]).toLowerCase())+'"><summary>'+x[0]+'</summary><pre style="unicode-bidi:plaintext;font-size:18px;line-height:1.9">'+x[1]+'</pre><p><i>'+x[2]+'</i></p><p>'+x[3]+'</p><p class="mu">'+x[4]+'</p></details>'});return h+'</div>'}
+function vBuku(){
+  var h='<h1>Buku</h1><p class="mu">Catat bacaanmu. Hari, tanggal, dan jam tercatat otomatis.</p><div class="card"><h2>Catatan baca baru</h2><input type="text" id="bj" placeholder="Judul buku" maxlength="100"><div class="two"><input type="text" id="bh" placeholder="Halaman, misal 45 atau 45-60" maxlength="20"></div><textarea id="bn" placeholder="Catatan penting (boleh kosong)"></textarea><div class="row"><button data-a="ab" style="width:100%">Simpan</button></div></div>';
+  if(!S.bk.length)return h+'<div class="card mu">Belum ada catatan. Tulis buku yang sedang kamu baca di atas.</div>';
+  h+='<div class="card">';
+  S.bk.slice().reverse().slice(0,40).forEach(function(x,j){var i=S.bk.length-1-j;h+='<div class="it" style="align-items:flex-start"><span style="flex:1"><b>'+esc(x.b)+'</b>'+(x.p?' · halaman '+esc(x.p):'')+(x.n?'<br>'+esc(x.n).replace(/\n/g,'<br>'):'')+'<br><span class="mu">'+x.h+', '+x.w+'</span></span><button class="x" data-a="dbk" data-i="'+i+'" aria-label="Hapus">✕</button></div>'});
+  return h+'</div>';
+}
+var BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],bmsg='',bconf=0;
+function setMsg(m){bmsg=m;var e=$('#bmsg');if(e)e.textContent=tt(m)}
+function dkey(x){if(x.k)return x.k;var m=/^(\d+)\/(\d+)(?:\/(\d+))?/.exec(x.w||'');if(!m)return '';return (m[3]||new Date().getFullYear())+'-'+two(m[2])+'-'+two(m[1])}
+function hari(k){var p=k.split('-'),t=new Date(+p[0],+p[1]-1,+p[2]);return HARI[t.getDay()]+', '+(+p[2])+'/'+(+p[1])+'/'+p[0]}
+function nm(id){var r='';S.ib.forEach(function(x){if(String(x.id)===String(id))r=x.t});for(var w in S.sc)S.sc[w].forEach(function(x){if(String(x.id)===String(id))r=x.t});return r}
+function sec(t,a){return a.length?'<p style="margin:10px 0 2px"><b>'+t+'</b></p>'+a.map(function(x){return '<div>'+x+'</div>'}).join(''):''}
+function vCadangan(){return '<div class="card"><h2>Cadangan data</h2><p class="mu">Simpan semua catatanmu supaya aman kalau browser dibersihkan atau HP diganti.</p><div class="opts"><button class="g" data-a="bf">Simpan file</button><button class="g" data-a="bs">Salin teks</button></div><div id="bmsg" class="mu" style="margin-top:8px">'+esc(bmsg||(S.lb?'Terakhir dicadangkan: '+S.lb:'Belum pernah dicadangkan.'))+'</div><div class="mu" style="margin-top:10px">Atau pilih file cadangan:</div><input type="file" id="bfl" accept=".json,application/json" aria-label="Pilih file cadangan"><textarea id="br" placeholder="Untuk memulihkan: tempel teks cadangan di sini" style="min-height:70px"></textarea><div class="row"><button data-a="bp" style="width:100%">Pulihkan dari teks</button></div></div>'}
+function backupFile(){var raw=JSON.stringify(S),u=window.claude?window.claude.use('downloads'):Promise.resolve(null);
+  u.then(function(dl){if(!dl){try{var bl=new Blob([raw],{type:'application/json'}),ur=URL.createObjectURL(bl),an=document.createElement('a');an.href=ur;an.download='teman-bertumbuh-cadangan-'+key()+'.json';document.body.appendChild(an);an.click();setTimeout(function(){document.body.removeChild(an);URL.revokeObjectURL(ur)},500);S.lb=key()+' '+now();save();setMsg('Cadangan tersimpan.')}catch(e){setMsg('File tidak bisa disimpan di perangkat ini. Pakai Salin teks.')}return}
+    return dl.save({filename:'teman-harian-cadangan-'+key()+'.json',data:raw}).then(function(){S.lb=key()+' '+now();save();setMsg('Cadangan tersimpan.')})}).catch(function(e){setMsg(e&&e.code==='declined'?'Dibatalkan.':'File tidak bisa disimpan di perangkat ini. Pakai Salin teks.')})}
+function vRiwayat(){
+  var by={},g=function(k){return by[k]||(by[k]={})};
+  for(var k in S.days){if(active(S.days[k]))g(k).d=S.days[k]}
+  [['log',S.log],['fn',S.fn],['sy',S.sy],['tl',S.tl],['ideas',S.ideas],['bk',S.bk],['ow',S.ow]].forEach(function(p){p[1].forEach(function(x){var k=dkey(x);if(k){var o=g(k);(o[p[0]]=o[p[0]]||[]).push(x)}})});
+  var h='<h1>Riwayat</h1><p class="mu">Catatan hari-hari yang sudah lewat tetap tersimpan di sini.</p>'+(isLocked()?lockCard():vCadangan())+vTinjau();
+  var ks=Object.keys(by).sort().reverse();
+  if(!ks.length)return h+'<div class="card mu">Belum ada riwayat.</div>';
+  h+='<div class="card"><h2>Per tanggal</h2>';
+  ks.slice(0,90).forEach(function(k){var b=by[k],d=b.d||{top:[],ib:{},rh:{},pg:0},inn=0,out=0;
+    (b.fn||[]).forEach(function(x){if(x.j==='in')inn+=x.a;else out+=x.a});
+    var o=sec('Tiga hal utama',d.top.map(function(x){return (x.d?'✓ ':'○ ')+esc(x.t)}));
+    o+=sec('Ibadah',Object.keys(d.ib||{}).filter(function(i){return d.ib[i]}).map(nm).filter(Boolean).map(esc));
+    if(d.pg)o+=sec('Tilawah',[d.pg+' halaman']);
+    o+=sec('Tilawah dicatat',(b.tl||[]).map(function(x){return SUR[x.s-1].n+' ayat '+(x.f===x.u?x.f:x.f+'-'+x.u)}));
+    o+=sec('Dzikir',Object.keys(d.dz||{}).filter(function(k){return d.dz[k]>0}).map(function(k){var m=/^g(\d+)i(\d+)$/.exec(k);if(!m)return '';var gg=DZG[+m[1]],en=gg&&gg[1][+m[2]];if(!en)return '';var it2=DZI[en[0]],tg=en[1]||it2.r;return esc(pk(gg[0]))+': '+esc(pk(it2.t))+' '+d.dz[k]+'/'+tg}).filter(Boolean));
+    o+=sec('Rumah',Object.keys(d.rh||{}).filter(function(i){return d.rh[i]}).map(nm).filter(Boolean).map(esc));
+    o+=sec('Jadwal olahraga',Object.keys(d.oc||{}).filter(function(k){return d.oc[k]}).map(function(k){var f=null;for(var z in S.wo){(S.wo[z]||[]).forEach(function(x){if(String(x.id)===k)f=x})}return f?esc(f.t):''}).filter(Boolean));
+    o+=sec('Perawatan',Object.keys(d.pc||{}).filter(function(k){return d.pc[k]}).map(function(k){var f=null;for(var z in S.pw){(S.pw[z]||[]).forEach(function(x){if(String(x.id)===k)f=x})}return f?esc(pwLabel(f)):''}).filter(Boolean));
+    o+=sec('Satu hal kecil',d.one?[(d.one.d?'✓ ':'○ ')+esc(d.one.t)]:[]);
+    o+=sec('Rutin',S.rt.filter(function(r){return d.rd&&d.rd[r.id]}).map(function(r){return esc(r.t)}));
+    if(!isLocked())o+=sec('Mood dan energi',(b.log||[]).map(function(x){return x.w+' '+(x.m?MOODS[x.m-1][0]:'')+' '+(x.e?ENS[x.e-1][0]:'')+(x.t?' '+esc(x.t):'')}));
+    o+=sec('Yang disyukuri',(b.sy||[]).map(function(x){return esc(x.t)}));
+    o+=sec('Buku',(b.bk||[]).map(function(x){return '<b>'+esc(x.b)+'</b>'+(x.p?' hal. '+esc(x.p):'')+(x.n?'<br>'+esc(x.n):'')}));
+    o+=sec('Ide',(b.ideas||[]).map(function(x){return esc(x.t)}));
+    o+=sec('Olahraga',(b.ow||[]).map(function(x){return '<b>'+esc(x.n)+'</b>'+(x.d?' · '+esc(x.d):'')+(x.c?'<br>'+esc(x.c):'')}));
+    if(!isLocked())o+=sec('Keuangan',(b.fn||[]).map(function(x){return (x.j==='in'?'+ ':'− ')+rp(x.a)+' '+esc(x.c)+(x.m?' ('+esc(x.m)+')':'')}).concat(inn||out?['Pemasukan '+rp(inn)+', pengeluaran '+rp(out)]:[]));
+    h+='<details><summary>'+hari(k)+'</summary>'+o+'</details>'});
+  return h+'</div>';
+}
+var GP=[
+[[79,23,74,30,62,46,54,58,45,70,86,30,98,30],[88,34,83,38,68,51,56,60,45,70,94,41,98,30]],
+[[88,42,82,45,51,61,34,69,20,63,82,57,82,69],[94,57,87,58,52,65,34,69,20,63,75,60,82,69]],
+[[92,66,84,67,56,67,44,53,34,69,76,69,76,57],[92,66,84,67,56,67,44,53,34,69,84,55,84,43]],
+[[56,9,56,16,56,38,56,54,56,70,68,16,80,16],[67,33,63,38,50,56,66,58,56,70,75,38,87,38]],
+[[56,15,56,22,56,44,68,56,72,70,56,34,56,45,47,57,38,70],[56,27,56,34,56,56,72,56,72,70,56,45,56,56,47,67,38,70]],
+[[96,65,88,66,66,66,54,56,44,69,76,67,64,68],[96,65,88,66,70,54,53,55,44,69,76,67,64,68]],
+[[85,52,78,56,54,61,38,65,22,69,78,68,94,68],[85,51,78,55,54,59.5,38,64,22,69,78,68,94,68]],
+[[84,65,76,66,54,66,54,50,38,50,76,54,76,42],[84,65,76,66,54,66,39,64,23,62,89,58,101,64]],
+[[92,38,84,45,46,53,46,69,30,69,84,57,84,69,46,69,30,69,65,55],[88,54,84,45,46,53,46,69,30,69,84,57,84,69,46,69,30,69,65,39]],
+[[84,65,76,67,54,67,36,68,18,68,88,67,100,67],[84,57,76,62,54,67,37,65,22,60,88,56,100,51]],
+[[36,31,36,38,36,60,52,68,34,69,38,50,40,60],[65,64,57,62,36,60,52,68,34,69,69,66,82,68]],
+[[57,11,56,18,55,40,62,55,66,70,64,28,68,38,49,55,44,70],[57,11,56,18,55,40,50,55,44,70,48,28,44,38,62,55,66,70]]];
+function nrm(p){var q=[];for(var i=0;i<p.length;i+=2)q.push([p[i],p[i+1]]);var m=q[9]||[(q[1][0]+q[2][0])/2,(q[1][1]+q[2][1])/2];return [q[0],q[1],q[2],q[3],q[4],q[5],q[6],q[7]||q[3],q[8]||q[4],m]}
+function figMix(g,t){var a=nrm(GP[g][0]),b=nrm(GP[g][1]),s=(1-Math.cos(t*2*Math.PI/2.6))/2;return a.map(function(u,i){return [u[0]+(b[i][0]-u[0])*s,u[1]+(b[i][1]-u[1])*s]})}
+function pts(a){return a.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')}
+function figSet(svg,t){var q=figMix(+svg.dataset.g,t),sel=function(n){return svg.querySelector('[data-p="'+n+'"]')};sel('t').setAttribute('points',pts([q[1],q[9],q[2]]));sel('l').setAttribute('points',pts([q[2],q[3],q[4]]));sel('m').setAttribute('points',pts([q[2],q[7],q[8]]));sel('a').setAttribute('points',pts([q[1],q[5],q[6]]));var h=sel('h');h.setAttribute('cx',q[0][0]);h.setAttribute('cy',q[0][1])}
+function fig(i){return '<svg class="fig" data-g="'+i+'" viewBox="0 0 120 80" role="img" aria-label="Animasi gerakan '+esc(GERAK[i][1])+'"><line x1="0" y1="70" x2="120" y2="70" stroke="var(--bd)" stroke-width="1.5"/>'+(i===0?'<line x1="101" y1="10" x2="101" y2="70" stroke="var(--mu)" stroke-width="2"/>':'')+'<g fill="none" stroke="var(--ac)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline data-p="m" stroke-opacity=".5"/><polyline data-p="l"/><polyline data-p="t"/><polyline data-p="a"/><circle data-p="h" r="5" fill="var(--bg)"/></g></svg>'}
+var ANI=null,RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function tickFig(){var o=document.querySelectorAll('details[open] svg.fig');if(!o.length){clearInterval(ANI);ANI=null;return}var t=RM?0:Date.now()/1000;o.forEach(function(s){figSet(s,t)})}
+document.addEventListener('toggle',function(ev){if(ev.target.tagName==='DETAILS'&&ev.target.open){tickFig();if(!ANI&&!RM)ANI=setInterval(tickFig,40)}},true);
+var SURAR=['الفاتحة','البقرة','آل عمران','النساء','المائدة','الأنعام','الأعراف','الأنفال','التوبة','يونس','هود','يوسف','الرعد','إبراهيم','الحجر','النحل','الإسراء','الكهف','مريم','طه','الأنبياء','الحج','المؤمنون','النور','الفرقان','الشعراء','النمل','القصص','العنكبوت','الروم','لقمان','السجدة','الأحزاب','سبأ','فاطر','يس','الصافات','ص','الزمر','غافر','فصلت','الشورى','الزخرف','الدخان','الجاثية','الأحقاف','محمد','الفتح','الحجرات','ق','الذاريات','الطور','النجم','القمر','الرحمن','الواقعة','الحديد','المجادلة','الحشر','الممتحنة','الصف','الجمعة','المنافقون','التغابن','الطلاق','التحريم','الملك','القلم','الحاقة','المعارج','نوح','الجن','المزمل','المدثر','القيامة','الإنسان','المرسلات','النبأ','النازعات','عبس','التكوير','الانفطار','المطففين','الانشقاق','البروج','الطارق','الأعلى','الغاشية','الفجر','البلد','الشمس','الليل','الضحى','الشرح','التين','العلق','القدر','البينة','الزلزلة','العاديات','القارعة','التكاثر','العصر','الهمزة','الفيل','قريش','الماعون','الكوثر','الكافرون','النصر','المسد','الإخلاص','الفلق','الناس'];
+var DAY={Minggu:['Sunday','الأحد'],Senin:['Monday','الاثنين'],Selasa:['Tuesday','الثلاثاء'],Rabu:['Wednesday','الأربعاء'],Kamis:['Thursday','الخميس'],Jumat:['Friday','الجمعة'],Sabtu:['Saturday','السبت']};
+var MON={Januari:['January','يناير'],Februari:['February','فبراير'],Maret:['March','مارس'],April:['April','أبريل'],Mei:['May','مايو'],Juni:['June','يونيو'],Juli:['July','يوليو'],Agustus:['August','أغسطس'],September:['September','سبتمبر'],Oktober:['October','أكتوبر'],November:['November','نوفمبر'],Desember:['December','ديسمبر']};
+var THN={Hijau:['Green','أخضر'],Biru:['Blue','أزرق'],Ungu:['Purple','بنفسجي'],Mawar:['Rose','وردي'],Cokelat:['Brown','بني'],Persik:['Peach','خوخي'],Mint:['Mint','نعناعي'],Langit:['Sky','سماوي'],Lavender:['Lavender','لافندر'],Madu:['Honey','عسلي']};
+var D={
+'Hari Ini':['Today','اليوم'],'Ide':['Ideas','أفكار'],'Buku':['Books','كتب'],'Resep':['Recipes','وصفات'],'Ibadah':['Worship','العبادة'],'Doa':['Dua','الدعاء'],'Rumah':['Home','المنزل'],'Olahraga':['Exercise','الرياضة'],'Uang':['Money','المال'],'Riwayat':['History','السجل'],
+'Selamat pagi':['Good morning','صباح الخير'],'Selamat siang':['Good day','نهارك سعيد'],'Selamat sore':['Good afternoon','مساء الخير'],'Selamat malam':['Good evening','طاب مساؤك'],
+'Kutipan lain':['Another quote','اقتباس آخر'],
+'Berat':['Heavy','ثقيل'],'Kurang enak':['Not great','ليس جيدًا'],'Biasa':['Okay','عادي'],'Baik':['Good','جيد'],'Senang':['Happy','سعيد'],'Rendah':['Low','منخفضة'],'Sedang':['Medium','متوسطة'],'Tinggi':['High','عالية'],
+'Mood dan energi sekarang':['Mood and energy now','المزاج والطاقة الآن'],
+'Catatan singkat (boleh kosong)':['Short note (optional)','ملاحظة قصيرة (اختياري)'],
+'Catat':['Log','سجّل'],
+'Energi rendah: pilih satu tugas paling kecil, atau istirahat dulu. Itu sudah cukup.':['Low energy: pick the smallest task, or rest first. That is enough.','طاقة منخفضة: اختر أصغر مهمة، أو ارتح أولًا. هذا يكفي.'],
+'Energi sedang: kerjakan satu prioritas selama 15 menit, lalu lihat rasanya.':['Medium energy: work on one priority for 15 minutes, then see how it feels.','طاقة متوسطة: اعمل على أولوية واحدة لمدة 15 دقيقة ثم انظر كيف تشعر.'],
+'Energi tinggi: pakai untuk tugas yang paling kamu hindari, lalu berhenti saat selesai.':['High energy: use it for the task you avoid most, then stop when it is done.','طاقة عالية: استغلّها في المهمة التي تتجنبها أكثر، ثم توقف عند الانتهاء.'],
+'Tiga hal utama hari ini':['Three main things today','ثلاثة أمور رئيسية اليوم'],
+'Tulis satu tugas kecil':['Write one small task','اكتب مهمة صغيرة واحدة'],
+'Tambah':['Add','إضافة'],
+'Semua selesai. Kamu boleh istirahat.':['All done. You may rest now.','تمّ كل شيء. يمكنك أن ترتاح الآن.'],
+'Timer fokus':['Focus timer','مؤقت التركيز'],
+'10 menit':['10 min','10 دقائق'],'15 menit':['15 min','15 دقيقة'],'Berhenti':['Stop','إيقاف'],
+'Cukup mulai. Berhenti kapan saja tidak apa-apa.':['Just start. It is fine to stop anytime.','يكفي أن تبدأ. لا بأس أن تتوقف في أي وقت.'],
+'Selesai!':['Done!','انتهى!'],
+'Hal yang aku syukuri hari ini':['What I am grateful for today','ما أشكر الله عليه اليوم'],
+'Misalnya: anak-anak sehat':['For example: the kids are healthy','مثال: الأولاد بصحة جيدة'],
+'Hapus':['Delete','حذف'],'Kurangi':['Decrease','إنقاص'],'Cari':['Search','بحث'],'Tidak ditemukan.':['Nothing found.','لم يتم العثور على شيء.'],
+'Ide dadakan':['Sudden ideas','أفكار مفاجئة'],
+'Tulis cepat, waktunya tercatat otomatis.':['Write quickly; the time is recorded automatically.','اكتب بسرعة، ويُسجَّل الوقت تلقائيًا.'],
+'Apa yang terlintas?':['What came to mind?','ما الذي خطر ببالك؟'],
+'Belum ada ide. Tulis apa saja yang terlintas, lalu lanjutkan harimu.':['No ideas yet. Write whatever comes to mind, then carry on with your day.','لا توجد أفكار بعد. اكتب أي شيء يخطر ببالك ثم أكمل يومك.'],
+'Catat bacaanmu. Hari, tanggal, dan jam tercatat otomatis.':['Log your reading. Day, date, and time are recorded automatically.','سجّل قراءتك. يُسجَّل اليوم والتاريخ والوقت تلقائيًا.'],
+'Catatan baca baru':['New reading note','ملاحظة قراءة جديدة'],
+'Judul buku':['Book title','عنوان الكتاب'],
+'Halaman, misal 45 atau 45-60':['Pages, e.g. 45 or 45-60','الصفحات، مثل 45 أو 45-60'],
+'Catatan penting (boleh kosong)':['Important notes (optional)','ملاحظات مهمة (اختياري)'],
+'Simpan':['Save','حفظ'],
+'Belum ada catatan. Tulis buku yang sedang kamu baca di atas.':['No notes yet. Add the book you are reading above.','لا توجد ملاحظات بعد. أضف الكتاب الذي تقرؤه في الأعلى.'],
+'Simpan resep yang ingin kamu masak lagi.':['Save recipes you want to cook again.','احفظ الوصفات التي تريد طهيها مرة أخرى.'],
+'Resep baru':['New recipe','وصفة جديدة'],
+'Nama masakan':['Dish name','اسم الطبق'],
+'Bahan-bahan':['Ingredients','المكوّنات'],
+'Cara membuat':['Instructions','طريقة التحضير'],
+'Simpan resep':['Save recipe','حفظ الوصفة'],
+'Belum ada resep. Resep pertamamu bisa dimulai dari masakan yang paling sering kamu buat.':['No recipes yet. Start with the dish you cook most often.','لا توجد وصفات بعد. ابدأ بالطبق الذي تطهوه أكثر من غيره.'],
+'Bahan':['Ingredients','المكوّنات'],'Cara':['Method','الطريقة'],
+'Hapus resep':['Delete recipe','حذف الوصفة'],
+'Cari resep: nama atau bahan':['Search recipes: name or ingredients','ابحث في الوصفات: الاسم أو المكوّنات'],
+'Atur daftarmu sendiri. Sedikit tapi terus lebih baik daripada target besar yang membuat lelah.':['Set up your own list. A little but steady beats a big target that wears you out.','رتّب قائمتك بنفسك. القليل الدائم خير من هدف كبير يرهقك.'],
+'Amalan harian':['Daily practices','الأعمال اليومية'],
+'Dzikir pagi':['Morning dhikr','أذكار الصباح'],'Dzikir petang':['Evening dhikr','أذكار المساء'],
+'Tambah amalan, misalnya dzikir setelah salat':['Add a practice, e.g. dhikr after prayer','أضف عملًا، مثل الذكر بعد الصلاة'],
+'Tilawah Al-Quran':['Quran recitation','تلاوة القرآن'],
+'Halaman yang kamu baca hari ini':['Pages you read today','الصفحات التي قرأتها اليوم'],
+'Catat bacaanmu':['Log your reading','سجّل قراءتك'],
+'Surat':['Surah','السورة'],
+'Dari ayat':['From verse','من آية'],'Sampai ayat':['To verse','إلى آية'],
+'Catat tilawah':['Log recitation','سجّل التلاوة'],
+'Kajian favorit':['Favorite lectures','المحاضرات المفضلة'],
+'Simpan tautan YouTube kajian, lalu ketuk untuk membukanya langsung di YouTube.':['Save YouTube links to lectures, then tap to open them directly on YouTube.','احفظ روابط يوتيوب للمحاضرات، ثم اضغط لفتحها مباشرة على يوتيوب.'],
+'Cari kajian: judul atau tautan':['Search lectures: title or link','ابحث في المحاضرات: العنوان أو الرابط'],
+'Judul kajian atau nama ustaz':['Lecture title or speaker name','عنوان المحاضرة أو اسم المحاضر'],
+'Tempel tautan YouTube':['Paste YouTube link','الصق رابط يوتيوب'],
+'Tautan harus diawali https://. Salin dari YouTube lalu tempel di sini.':['The link must start with https://. Copy it from YouTube and paste it here.','يجب أن يبدأ الرابط بـ https://. انسخه من يوتيوب والصقه هنا.'],
+'Baca Al-Qur’an 30 juz':['Read the Quran, 30 juz','اقرأ القرآن الكريم، 30 جزءًا'],
+'Teks Arab dan terjemahan dibuka di Quran.com mulai dari awal tiap juz. Untuk Arab, latin, dan terjemahan Indonesia, ada juga situs resmi':['Arabic text and translation open on Quran.com, starting at the beginning of each juz. For Arabic, transliteration, and Indonesian translation, there is also the official site','يُفتح النص العربي والترجمة على موقع Quran.com من بداية كل جزء. وللنص العربي والحروف اللاتينية والترجمة الإندونيسية يوجد أيضًا الموقع الرسمي'],
+'Buka':['Open','فتح'],
+'Cari doa: judul atau isi':['Search dua: title or text','ابحث في الأدعية: العنوان أو النص'],
+'Tempel doa tambahanmu sendiri di bawah, lengkap dengan Arab, latin, dan artinya. Tambah kapan saja.':['Paste your own additional duas below, with Arabic, transliteration, and meaning. Add more anytime.','الصق أدعيتك الإضافية بنفسك في الأسفل، مع النص العربي والحروف اللاتينية والمعنى. أضف في أي وقت.'],
+'Doa baru':['New dua','دعاء جديد'],
+'Judul, misal: Doa sebelum makan':['Title, e.g. Dua before eating','العنوان، مثل: دعاء قبل الطعام'],
+'Tempel isi doa di sini':['Paste the dua text here','الصق نص الدعاء هنا'],
+'Simpan doa':['Save dua','حفظ الدعاء'],
+'Belum ada doa. Tempel doa pertamamu di atas.':['No duas yet. Paste your first dua above.','لا توجد أدعية بعد. الصق دعاءك الأول في الأعلى.'],
+'Hapus doa':['Delete dua','حذف الدعاء'],'Doa pilihan':['Selected duas','أدعية مختارة'],'Doa tanpa judul':['Untitled dua','دعاء بلا عنوان'],
+'Jadwal bersih-bersih yang kamu atur sendiri per hari.':['A cleaning schedule you set yourself, day by day.','جدول تنظيف تضعه بنفسك لكل يوم.'],
+'Belum ada jadwal untuk hari ini. Atur di bawah.':['No schedule for today yet. Set one below.','لا يوجد جدول لليوم بعد. حدّد واحدًا في الأسفل.'],
+'Setel timer 10 menit. Kalau belum selesai, hentikan saja. Sudah mulai itu sudah menang.':['Set a 10-minute timer. If you are not done, just stop. Starting is already a win.','اضبط مؤقتًا لمدة 10 دقائق. إن لم تنتهِ فتوقف. مجرد البدء انتصار.'],
+'Atur jadwal mingguan':['Set weekly schedule','ضبط الجدول الأسبوعي'],
+'Misalnya: nyapu':['For example: sweeping','مثال: كنس الأرض'],
+'Min':['Sun','أحد'],'Sen':['Mon','اثنين'],'Sel':['Tue','ثلاثاء'],'Rab':['Wed','أربعاء'],'Kam':['Thu','خميس'],'Jum':['Fri','جمعة'],'Sab':['Sat','سبت'],
+'Mulai dari gerakan kecil. Sesuaikan dengan kondisi tubuhmu dan berhenti kalau terasa sakit.':['Start with small movements. Adjust to your body’s condition and stop if anything hurts.','ابدأ بحركات صغيرة. راعِ حالة جسمك وتوقف إن شعرت بألم.'],
+'Catat latihan':['Log a workout','سجّل تمرينًا'],
+'Judul latihan, misal: Push-up lutut':['Workout title, e.g. Knee push-up','عنوان التمرين، مثل: ضغط على الركبتين'],
+'Durasi atau set x ulangan, misal 2x10':['Duration or sets x reps, e.g. 2x10','المدة أو المجموعات × التكرارات، مثل 2x10'],
+'Catatan (boleh kosong)':['Notes (optional)','ملاحظات (اختياري)'],
+'Simpan latihan':['Save workout','حفظ التمرين'],
+'Cari latihan, video, atau gerakan':['Search workouts, videos, or exercises','ابحث عن تمارين أو فيديوهات أو حركات'],
+'Latihanku':['My workouts','تماريني'],
+'Video latihan':['Workout videos','فيديوهات التمرين'],
+'Simpan tautan YouTube latihan, ketuk untuk membukanya langsung di YouTube.':['Save YouTube workout links, then tap to open them directly on YouTube.','احفظ روابط يوتيوب للتمارين، ثم اضغط لفتحها مباشرة على يوتيوب.'],
+'Judul latihan':['Workout title','عنوان التمرين'],
+'Contoh gerakan':['Example exercises','أمثلة على الحركات'],
+'Ketuk gerakan untuk melihat caranya. Animasi garis sederhana ini hanya gambaran gerak, untuk teknik yang tepat lihat video latihan.':['Tap an exercise to see how. These simple line animations only give an idea of the movement; for proper technique, watch a workout video.','اضغط على الحركة لترى طريقتها. هذه الرسوم المتحركة البسيطة مجرد تصور للحركة؛ وللتقنية الصحيحة شاهد فيديو تمرين.'],
+'Pakai untuk catatan':['Use for my log','استخدمه في السجل'],
+'Dada':['Chest','الصدر'],'Kaki':['Legs','الساقان'],'Perut':['Core','البطن'],'Punggung dan postur':['Back and posture','الظهر والوضعية'],'Peregangan':['Stretching','التمدد'],'Kardio ringan':['Light cardio','كارديو خفيف'],
+'Push-up dinding':['Wall push-up','ضغط على الحائط'],
+'Berdiri menghadap dinding, tangan setinggi dada, tekuk siku lalu dorong kembali. Mulai 2 set x 10 kali, cocok untuk pemula.':['Stand facing a wall with hands at chest height, bend your elbows, then push back. Start with 2 sets of 10; good for beginners.','قف مواجهًا الحائط ويداك بمستوى الصدر، اثنِ مرفقيك ثم ادفع للخلف. ابدأ بمجموعتين من 10 مرات، مناسب للمبتدئين.'],
+'Push-up lutut':['Knee push-up','ضغط على الركبتين'],
+'Posisi papan dengan lutut di lantai, turunkan dada ke arah lantai lalu dorong naik. Mulai 2 set x 8 kali.':['Hold a plank position with your knees on the floor, lower your chest toward the floor, then push up. Start with 2 sets of 8.','خذ وضعية البلانك والركبتان على الأرض، اخفض صدرك نحو الأرض ثم ادفع للأعلى. ابدأ بمجموعتين من 8 مرات.'],
+'Dumbbell press di lantai':['Dumbbell floor press','ضغط الدمبل على الأرض'],
+'Berbaring, pegang beban ringan (atau botol air), dorong ke atas dari depan dada. Mulai 2 set x 10 kali.':['Lie down holding a light weight (or a water bottle) and press it up from your chest. Start with 2 sets of 10.','استلقِ ممسكًا بوزن خفيف (أو زجاجة ماء) وادفعه للأعلى من أمام الصدر. ابدأ بمجموعتين من 10 مرات.'],
+'Squat':['Squat','القرفصاء (سكوات)'],
+'Berdiri selebar bahu, duduk ke belakang seperti ke kursi dengan punggung lurus, lalu berdiri. Mulai 2 set x 12 kali.':['Stand shoulder-width apart, sit back as if onto a chair with a straight back, then stand up. Start with 2 sets of 12.','قف بعرض الكتفين، اجلس للخلف كأنك تجلس على كرسي مع استقامة الظهر، ثم انهض. ابدأ بمجموعتين من 12 مرة.'],
+'Lunge':['Lunge','الاندفاع (لانج)'],
+'Melangkah ke depan, turunkan lutut belakang mendekati lantai, lalu kembali. Mulai 2 set x 8 kali per kaki.':['Step forward, lower your back knee toward the floor, then return. Start with 2 sets of 8 per leg.','تقدّم بخطوة للأمام، اخفض ركبتك الخلفية نحو الأرض ثم عد. ابدأ بمجموعتين من 8 مرات لكل ساق.'],
+'Glute bridge':['Glute bridge','جسر الأرداف'],
+'Berbaring dengan lutut ditekuk, angkat pinggul sambil menekan pantat, tahan 2 detik. Mulai 2 set x 12 kali.':['Lie down with knees bent, lift your hips while squeezing your glutes, and hold for 2 seconds. Start with 2 sets of 12.','استلقِ والركبتان مثنيتان، ارفع الورك مع شدّ عضلات الأرداف وثبّت ثانيتين. ابدأ بمجموعتين من 12 مرة.'],
+'Plank':['Plank','البلانك'],
+'Bertumpu pada lengan bawah dan ujung kaki, badan lurus. Mulai 15 sampai 20 detik.':['Rest on your forearms and toes with your body straight. Start with 15 to 20 seconds.','ارتكز على الساعدين وأطراف القدمين مع بقاء الجسم مستقيمًا. ابدأ بـ 15 إلى 20 ثانية.'],
+'Dead bug':['Dead bug','ديد باغ'],
+'Berbaring, lengan dan lutut mengarah ke atas, turunkan lengan dan kaki yang berlawanan perlahan. Mulai 2 set x 8 kali per sisi.':['Lie down with arms and knees pointing up, then slowly lower the opposite arm and leg. Start with 2 sets of 8 per side.','استلقِ مع توجيه الذراعين والركبتين للأعلى، ثم اخفض ببطء الذراع والساق المتقابلتين. ابدأ بمجموعتين من 8 مرات لكل جانب.'],
+'Cat-cow':['Cat-cow','القطة والبقرة'],
+'Merangkak, lengkungkan lalu bulatkan punggung bergantian mengikuti napas. 10 kali.':['On all fours, alternately arch and round your back with your breath. 10 times.','على اليدين والركبتين، قوّس ظهرك ثم دوّره بالتناوب مع النفَس. 10 مرات.'],
+'Superman':['Superman','سوبرمان'],
+'Berbaring tengkurap, angkat lengan dan kaki sedikit, tahan 2 detik. Mulai 2 set x 8 kali.':['Lie face down, lift your arms and legs slightly, and hold for 2 seconds. Start with 2 sets of 8.','استلقِ على بطنك، ارفع ذراعيك وساقيك قليلًا وثبّت ثانيتين. ابدأ بمجموعتين من 8 مرات.'],
+'Child pose':['Child’s pose','وضعية الطفل'],
+'Duduk di atas tumit, rebahkan badan ke depan dengan lengan terulur. Tahan 30 detik.':['Sit back on your heels and fold forward with your arms stretched out. Hold for 30 seconds.','اجلس على كعبيك وانحنِ للأمام مع مدّ الذراعين. ثبّت 30 ثانية.'],
+'Jalan cepat':['Brisk walking','المشي السريع'],
+'Jalan cepat 10 menit sambil mengayun lengan. Pilihan lain: jumping jack 3 set x 20 detik.':['Walk briskly for 10 minutes while swinging your arms. Alternative: jumping jacks, 3 sets of 20 seconds.','امشِ بسرعة 10 دقائق مع تحريك الذراعين. بديل: القفز المفتوح (جامبينغ جاك) 3 مجموعات من 20 ثانية.'],
+'Keuangan':['Finances','المالية'],
+'Catat pemasukan dan pengeluaran. Cukup dicatat dan dilihat, tanpa menghakimi.':['Log income and expenses. Just record and review, without judging yourself.','سجّل الدخل والمصروفات. يكفي أن تسجّل وتراجع دون لوم للنفس.'],
+'Bulan ini':['This month','هذا الشهر'],
+'Pemasukan':['Income','الدخل'],'Pengeluaran':['Expenses','المصروفات'],'Sisa':['Remaining','المتبقي'],
+'Catatan baru':['New entry','إدخال جديد'],
+'Jenis':['Type','النوع'],
+'Jenis baru (misal: Arisan)':['New type (e.g. Savings circle)','نوع جديد (مثل: جمعية)'],
+'Tambah jenis':['Add type','إضافة نوع'],'Hapus jenis':['Delete type','حذف النوع'],
+'Jumlah, misal 50000':['Amount, e.g. 50000','المبلغ، مثل 50000'],
+'Rekap per bulan':['Monthly summary','ملخص شهري'],
+'Nafkah suami':['Support from husband','نفقة من الزوج'],'Usaha atau konten':['Business or content','عمل أو محتوى'],'Hadiah':['Gift','هدية'],'Lainnya':['Other','أخرى'],
+'Belanja dapur':['Groceries','مشتريات المطبخ'],'Tagihan rumah':['Household bills','فواتير المنزل'],'Anak dan keluarga':['Kids and family','الأولاد والأسرة'],'Transportasi':['Transport','المواصلات'],'Sedekah dan infak':['Charity and giving','الصدقة والإنفاق'],
+'Catatan hari-hari yang sudah lewat tetap tersimpan di sini.':['Notes from past days stay saved here.','تبقى ملاحظات الأيام الماضية محفوظة هنا.'],
+'Cadangan data':['Data backup','نسخ احتياطي للبيانات'],
+'Simpan semua catatanmu supaya aman kalau browser dibersihkan atau HP diganti.':['Save all your notes so they stay safe if the browser is cleared or you change phones.','احفظ جميع ملاحظاتك لتبقى آمنة إذا مُسح المتصفح أو غيّرت هاتفك.'],
+'Simpan file':['Save file','حفظ ملف'],'Salin teks':['Copy text','نسخ النص'],
+'Belum pernah dicadangkan.':['Never backed up yet.','لم يتم النسخ الاحتياطي بعد.'],
+'Simpan file tidak tersedia di sini. Pakai Salin teks.':['Saving a file is not available here. Use Copy text.','حفظ الملف غير متاح هنا. استخدم نسخ النص.'],
+'Cadangan tersimpan.':['Backup saved.','تم حفظ النسخة الاحتياطية.'],
+'Dibatalkan.':['Cancelled.','تم الإلغاء.'],
+'File tidak bisa disimpan di perangkat ini. Pakai Salin teks.':['The file could not be saved on this device. Use Copy text.','تعذّر حفظ الملف على هذا الجهاز. استخدم نسخ النص.'],
+'Teks cadangan tersalin. Tempel dan simpan di catatan HP atau kirim ke dirimu sendiri.':['Backup text copied. Paste it into your phone notes or send it to yourself.','تم نسخ نص النسخة الاحتياطية. الصقه في ملاحظات هاتفك أو أرسله لنفسك.'],
+'Tidak bisa menyalin otomatis. Teks ditaruh di kolom bawah, salin dari sana.':['Could not copy automatically. The text is placed in the box below; copy it from there.','تعذّر النسخ تلقائيًا. وُضع النص في الحقل أدناه، انسخه من هناك.'],
+'Tempel teks cadangan dulu di kolom di atas.':['Paste the backup text into the box above first.','الصق نص النسخة الاحتياطية أولًا في الحقل أعلاه.'],
+'Ketuk Pulihkan sekali lagi untuk mengganti data sekarang dengan isi cadangan.':['Tap Restore once more to replace the current data with the backup.','اضغط استعادة مرة أخرى لاستبدال البيانات الحالية بمحتوى النسخة الاحتياطية.'],
+'Teks cadangan tidak valid.':['The backup text is not valid.','نص النسخة الاحتياطية غير صالح.'],
+'Data berhasil dipulihkan.':['Data restored successfully.','تمت استعادة البيانات بنجاح.'],
+'Untuk memulihkan: tempel teks cadangan di sini':['To restore: paste the backup text here','للاستعادة: الصق نص النسخة الاحتياطية هنا'],
+'Pulihkan dari teks':['Restore from text','استعادة من النص'],
+'Per tanggal':['By date','حسب التاريخ'],
+'Belum ada riwayat.':['No history yet.','لا يوجد سجل بعد.'],
+'Tiga hal utama':['Three main things','ثلاثة أمور رئيسية'],
+'Tilawah':['Recitation','التلاوة'],'Tilawah dicatat':['Recitation logged','التلاوة المسجَّلة'],
+'Mood dan energi':['Mood and energy','المزاج والطاقة'],'Yang disyukuri':['Gratitude','ما أشكر الله عليه']
+};
+var QX=[
+{a:'إِنَّ اللَّهَ مَعَ الصَّابِرِينَ',t:'Sesungguhnya Allah bersama orang-orang yang sabar.',s:'QS. Al-Baqarah: 153'},
+{a:'فَاذْكُرُونِي أَذْكُرْكُمْ',t:'Maka ingatlah Aku, niscaya Aku ingat kepadamu.',s:'QS. Al-Baqarah: 152'},
+{a:'لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ',t:'Jika kamu bersyukur, niscaya Aku akan menambah nikmat kepadamu.',s:'QS. Ibrahim: 7'},
+{a:'مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ',t:'Tuhanmu tidak meninggalkanmu dan tidak pula membencimu.',s:'QS. Ad-Duha: 3'},
+{a:'وَلَا تَيْأَسُوا مِنْ رَوْحِ اللَّهِ',t:'Jangan berputus asa dari rahmat Allah.',s:'QS. Yusuf: 87'},
+{a:'لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ',t:'Janganlah kamu berputus asa dari rahmat Allah.',s:'QS. Az-Zumar: 53'},
+{a:'إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنْفُسِهِمْ',t:'Sesungguhnya Allah tidak mengubah keadaan suatu kaum hingga mereka mengubah keadaan diri mereka sendiri.',s:'QS. Ar-Ra’d: 11'},
+{a:'وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ',t:'Jadikanlah sabar dan salat sebagai penolongmu.',s:'QS. Al-Baqarah: 45'},
+{a:'وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا',t:'Orang-orang yang bersungguh-sungguh di jalan Kami, pasti Kami tunjukkan jalan-jalan Kami.',s:'QS. Al-Ankabut: 69'},
+{a:'فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللَّهِ',t:'Apabila engkau telah membulatkan tekad, bertawakallah kepada Allah.',s:'QS. Ali Imran: 159'},
+{a:'اذْكُرُوا اللَّهَ ذِكْرًا كَثِيرًا',t:'Berzikirlah kepada Allah dengan zikir yang sebanyak-banyaknya.',s:'QS. Al-Ahzab: 41'},
+{t:'Sungguh menakjubkan urusan orang mukmin: semuanya baik baginya. Jika mendapat kebaikan ia bersyukur, jika ditimpa kesulitan ia bersabar.',s:'HR. Muslim (makna hadits)'},
+{t:'Bersemangatlah pada hal yang bermanfaat bagimu, mintalah pertolongan Allah, dan jangan merasa lemah.',s:'HR. Muslim (makna hadits)'},
+{t:'Di antara tanda baiknya keislaman seseorang adalah meninggalkan hal yang tidak bermanfaat baginya.',s:'HR. Tirmidzi'},
+{t:'Ada dua nikmat yang banyak membuat manusia tertipu: kesehatan dan waktu luang.',s:'HR. Bukhari'},
+{t:'Barang siapa menempuh jalan untuk mencari ilmu, Allah mudahkan baginya jalan menuju surga.',s:'HR. Muslim (makna hadits)'},
+{t:'Jangan meremehkan kebaikan sekecil apa pun, walaupun hanya dengan menemui saudaramu dengan wajah ceria.',s:'HR. Muslim'},
+{t:'Orang kuat bukanlah yang menang bergulat, tetapi yang mampu menahan dirinya ketika marah.',s:'HR. Bukhari dan Muslim'},
+{t:'Seorang istri adalah pemimpin di rumah suaminya dan akan ditanya tentang kepemimpinannya.',s:'HR. Bukhari dan Muslim (makna hadits)'},
+{t:'Kemampuan bisa dikembangkan lewat usaha, strategi, dan belajar dari kesalahan.',s:'Carol Dweck, Mindset (inti gagasan)'},
+{t:'Ketekunan dan semangat jangka panjang sering lebih menentukan daripada bakat semata.',s:'Angela Duckworth, Grit (inti gagasan)'},
+{t:'Mulailah dengan membayangkan tujuan akhirmu.',s:'Stephen Covey, The 7 Habits (inti gagasan)'},
+{t:'Pikiranmu untuk memunculkan ide, bukan untuk menyimpannya. Tulis semuanya di luar kepala.',s:'David Allen, Getting Things Done (inti gagasan)'},
+{t:'Kemampuan fokus tanpa gangguan adalah keterampilan langka yang sangat bernilai.',s:'Cal Newport, Deep Work (inti gagasan)'},
+{t:'Allah tidak melihat rupa dan harta kalian, tetapi Dia melihat hati dan amal kalian.',s:'HR. Muslim'}];
+QT=QT.concat(QX);
+var QTR=[
+['Allah does not burden a soul beyond what it can bear.',''],
+['Indeed, with hardship comes ease.',''],
+['Surely in the remembrance of Allah do hearts find rest.',''],
+['Do not lose heart and do not grieve.',''],
+['Whoever puts their trust in Allah, He is sufficient for them.',''],
+['The most beloved deeds to Allah are those done consistently, even if small.','أحبّ الأعمال إلى الله أدومها وإن قلّ.'],
+['Make things easy and do not make them hard; give good news and do not drive people away.','يسّروا ولا تعسّروا، وبشّروا ولا تنفّروا.'],
+['Your smile in the face of your brother is charity.','تبسّمك في وجه أخيك صدقة.'],
+['The best of you are those who learn the Quran and teach it.','خيركم من تعلّم القرآن وعلّمه.'],
+['Whoever does not thank people has not thanked Allah.','من لا يشكر الناس لا يشكر الله.'],
+['No believer is afflicted with fatigue, illness, sorrow, or worry, even a thorn that pricks them, except that Allah erases some of their wrongs by it.','ما يصيب المؤمن من نصب ولا وصب ولا همّ ولا حزن ولا أذى ولا غمّ، حتى الشوكة يشاكها، إلا كفّر الله بها من خطاياه.'],
+['We do not rise to the level of our goals; we fall to the level of our systems.','لا نرتقي إلى مستوى أهدافنا، بل نهبط إلى مستوى أنظمتنا.'],
+['A journey of a thousand miles begins with a single step.','رحلة الألف ميل تبدأ بخطوة واحدة.'],
+['Treat yourself with the same kindness you would offer a friend when you fail.','عامل نفسك بالطيبة نفسها التي تعامل بها صديقًا عندما تفشل.'],
+['Start with a very small habit, then let it grow.','ابدأ بعادة صغيرة جدًا ثم دعها تنمو.'],
+['Indeed, Allah is with the patient.',''],
+['So remember Me; I will remember you.',''],
+['If you are grateful, I will surely increase you in favor.',''],
+['Your Lord has not forsaken you, nor has He detested you.',''],
+['Do not despair of relief from Allah.',''],
+['Do not lose hope in the mercy of Allah.',''],
+['Indeed, Allah does not change the condition of a people until they change what is in themselves.',''],
+['Seek help through patience and prayer.',''],
+['Those who strive for Us, We will surely guide them to Our ways.',''],
+['And when you have decided, put your trust in Allah.',''],
+['Remember Allah often.',''],
+['How wonderful is the affair of the believer: all of it is good for him. If he receives good, he is grateful; if he is struck by hardship, he is patient.','عجبًا لأمر المؤمن إن أمره كله خير، وليس ذلك لأحد إلا للمؤمن: إن أصابته سرّاء شكر فكان خيرًا له، وإن أصابته ضرّاء صبر فكان خيرًا له.'],
+['Be keen on what benefits you, seek Allah’s help, and do not feel helpless.','احرص على ما ينفعك، واستعن بالله ولا تعجز.'],
+['Part of the excellence of a person’s Islam is leaving what does not concern him.','من حسن إسلام المرء تركه ما لا يعنيه.'],
+['Two blessings many people lose out on: health and free time.','نعمتان مغبون فيهما كثير من الناس: الصحة والفراغ.'],
+['Whoever travels a path seeking knowledge, Allah makes easy for him a path to Paradise.','من سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة.'],
+['Do not belittle any good deed, even meeting your brother with a cheerful face.','لا تحقرنّ من المعروف شيئًا ولو أن تلقى أخاك بوجه طلق.'],
+['The strong person is not the one who wins at wrestling, but the one who controls himself when angry.','ليس الشديد بالصُّرَعة، إنما الشديد الذي يملك نفسه عند الغضب.'],
+['A wife is a leader in her husband’s home and will be asked about her leadership.','والمرأة راعية في بيت زوجها ومسؤولة عن رعيتها.'],
+['Abilities can be developed through effort, strategy, and learning from mistakes.','يمكن تنمية القدرات بالجهد والاستراتيجية والتعلم من الأخطاء.'],
+['Perseverance and long-term passion often matter more than talent alone.','المثابرة والشغف طويل الأمد غالبًا ما يفوقان الموهبة وحدها في الأهمية.'],
+['Begin with the end in mind.','ابدأ وفي ذهنك الغاية.'],
+['Your mind is for having ideas, not holding them. Write everything down outside your head.','عقلك للتفكير وتوليد الأفكار، لا لحفظها؛ فدوّن كل شيء خارج رأسك.'],
+['The ability to focus without distraction is a rare and valuable skill.','القدرة على التركيز دون تشتيت مهارة نادرة وثمينة.'],
+['Allah does not look at your appearance or wealth, but at your hearts and deeds.','إن الله لا ينظر إلى صوركم وأموالكم، ولكن ينظر إلى قلوبكم وأعمالكم.']];
+function L1(){return S.lg==='ar'?1:0}
+function sn(n){if(S.lg!=='ar')return n;for(var i=0;i<SUR.length;i++){if(SUR[i].n===n)return SURAR[i]}return n}
+function isSur(n){for(var i=0;i<SUR.length;i++){if(SUR[i].n===n)return true}return false}
+function tx(s){
+  var L=L1(),r=D[s],m;
+  if(r)return r[L];
+  if(m=/^Dibaca (\d+) kali$/.exec(s))return L?'تُقرأ '+m[1]+(+m[1]===1?' مرة':' مرات'):'Read '+m[1]+(+m[1]===1?' time':' times');
+  if(m=/^Kamu sudah hadir (\d+) hari\. Hari yang bolong tidak menghapus apa pun\.$/.exec(s))return L?'عدد أيام حضورك: '+m[1]+'. الأيام الفائتة لا تمحو شيئًا.':'You have shown up '+m[1]+' days. Missed days erase nothing.';
+  if(m=/^(Minggu|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu), (\d+\/\d+(?:\/\d+)?)(?: pukul (\d\d:\d\d))?$/.exec(s))return DAY[m[1]][L]+(L?'، ':', ')+m[2]+(m[3]?(L?' الساعة ':' at ')+m[3]:'');
+  if(m=/^(\d+\/\d+) pukul (\d\d:\d\d)$/.exec(s))return m[1]+(L?' الساعة ':' at ')+m[2];
+  if(m=/^Hari ini \((Minggu|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu)\)$/.exec(s))return L?'اليوم ('+DAY[m[1]][1]+')':'Today ('+DAY[m[1]][0]+')';
+  if(m=/^Tugas hari (Minggu|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu)$/.exec(s))return L?'مهام يوم '+DAY[m[1]][1]:'Tasks for '+DAY[m[1]][0];
+  if(m=/^Total (\d+) halaman dalam (\d+) hari tilawah\. Satu ayat pun dihitung\.$/.exec(s))return L?'المجموع: '+m[1]+' صفحة في '+m[2]+' يومًا من التلاوة. حتى الآية الواحدة تُحسب.':'Total '+m[1]+' pages over '+m[2]+' recitation days. Even a single verse counts.';
+  if(m=/^Juz (\d+)$/.exec(s))return (L?'الجزء ':'Juz ')+m[1];
+  if((m=/^Mulai (.+) ayat (\d+)$/.exec(s))&&isSur(m[1]))return L?'يبدأ من سورة '+sn(m[1])+'، الآية '+m[2]:'Starts at '+m[1]+', verse '+m[2];
+  if((m=/^(.+) ayat (\d+(?:-\d+)?)$/.exec(s))&&isSur(m[1])){var rg=m[2].indexOf('-')>0;return L?'سورة '+sn(m[1])+'، '+(rg?'الآيات ':'الآية ')+m[2]:m[1]+', verse'+(rg?'s ':' ')+m[2]}
+  if((m=/^(\d+)\. (.+) \((\d+) ayat\)$/.exec(s))&&isSur(m[2]))return L?m[1]+'. '+sn(m[2])+' ('+m[3]+' آية)':m[1]+'. '+m[2]+' ('+m[3]+' verses)';
+  if(m=/^Warna (Hijau|Biru|Ungu|Mawar|Cokelat|Persik|Mint|Langit|Lavender|Madu)$/.exec(s))return (L?'اللون ':'Color ')+THN[m[1]][L];
+  if(m=/^Animasi gerakan (.+)$/.exec(s)){var d=D[m[1]];return L?'رسم متحرك لحركة '+(d?d[1]:m[1]):'Animation of '+(d?d[0]:m[1])}
+  if(m=/^· halaman (.+)$/.exec(s))return L?'· صفحة '+m[1]:'· page '+m[1];
+  if(m=/^hal\. (.+)$/.exec(s))return L?'ص '+m[1]:'p. '+m[1];
+  if(m=/^(\d+) halaman$/.exec(s))return L?m[1]+' صفحة':m[1]+' pages';
+  if(m=/^Masuk (Rp\S+) · Keluar (Rp\S+)$/.exec(s))return L?'الداخل '+m[1]+' · الخارج '+m[2]:'In '+m[1]+' · Out '+m[2];
+  if(m=/^Pemasukan (Rp\S+), pengeluaran (Rp\S+)$/.exec(s))return L?'الدخل '+m[1]+'، المصروفات '+m[2]:'Income '+m[1]+', expenses '+m[2];
+  if(m=/^Terakhir dicadangkan: (.+)$/.exec(s))return (L?'آخر نسخة احتياطية: ':'Last backed up: ')+m[1];
+  if(m=/^(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember) (\d{4})$/.exec(s))return MON[m[1]][L]+' '+m[2];
+  if(m=/^([+−]) (Rp\S+) (.+)$/.exec(s)){var cc=m[3],nn='',m3=/^(.+?) \((.+)\)$/.exec(cc);if(m3&&D[m3[1]]){cc=m3[1];nn=' ('+m3[2]+')'}if(D[cc])return m[1]+' '+m[2]+' '+D[cc][L]+nn}
+  if(m=/^([^\p{L}\p{N}\s]+)\s+(.+)$/u.exec(s)){var r2=tx(m[2]);if(r2)return m[1]+' '+r2}
+  return null;
+}
+function tt(s){if(S.lg==='id')return s;var r=tx(String(s).trim());return r||s}
+function trEl(root){
+  if(S.lg==='id'||!root)return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,L=[];
+  while(n=w.nextNode()){var p=n.parentNode;if(p&&!/^(SCRIPT|STYLE|TEXTAREA|PRE)$/.test(p.tagName))L.push(n)}
+  L.forEach(function(n){var s=n.nodeValue,t=s.trim();if(!t)return;var r=tx(t);if(r)n.nodeValue=s.replace(t,function(){return r})});
+  var q=root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label]'):[];
+  Array.prototype.forEach.call(q,function(e){['placeholder','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v){var r=tx(v);if(r)e.setAttribute(a,r)}})});
+}
+function trAll(){var h=document.documentElement;h.lang=S.lg;h.dir=S.lg==='ar'?'rtl':'ltr';trEl(document.body)}
+function srch(all,ph){return '<input type="search" class="srch"'+(all?' data-all="1"':'')+' placeholder="'+ph+'" aria-label="Cari"><div class="mu nf" style="display:none;margin-top:8px">Tidak ditemukan.</div>'}
+function srcTr(s){
+  if(S.lg==='id')return s;
+  var AR=S.lg==='ar',m=/^QS\. (.+): (\d+)$/.exec(s);
+  if(m)return AR?'سورة '+sn(m[1])+': '+m[2]:'Quran, '+m[1]+': '+m[2];
+  if(/^HR\. /.test(s)){
+    var mk=/\(makna hadits\)/.test(s),b=s.replace(/^HR\. /,'').replace(/ \(makna hadits\)/,'').split(' dan ').map(function(x){return AR?({'Bukhari':'البخاري','Muslim':'مسلم','Tirmidzi':'الترمذي','Abu Dawud':'أبو داود','Ibnu Majah':'ابن ماجه','Ahmad':'أحمد','Nasai':'النسائي','Al-Hakim':'الحاكم'}[x]||x):x});
+    return (AR?'رواه ':'Narrated by ')+b.join(AR?' و':' and ')+(mk?(AR?' (بمعنى الحديث)':' (meaning of the hadith)'):'');
+  }
+  return s.replace(' (inti gagasan)',AR?' (الفكرة الأساسية)':' (core idea)');
+}
+function quoteInner(){
+  var n=QT.length,i=((qi%n)+n)%n,q=QT[i],r=QTR[i]||[],t=q.t;
+  if(S.lg==='en')t=r[0]||t;else if(S.lg==='ar')t=q.a?'':(r[1]||t);
+  return (q.a?'<div class="ar" dir="rtl" lang="ar">'+q.a+'</div>':'')+(t?'<p>“'+esc(t)+'”</p>':'')+'<p class="qs">'+esc(srcTr(q.s))+'</p><button class="g" data-a="qn">Kutipan lain</button>';
+}
+function quote(){return '<div class="qt" id="qb">'+quoteInner()+'</div>'}
+function langBtns(){return [['id','Indonesia'],['en','English'],['ar','العربية']].map(function(x){return '<button class="g" data-a="sl" data-i="'+x[0]+'" style="min-height:36px;padding:6px 14px'+(S.lg===x[0]?';box-shadow:0 0 0 2px var(--ak)':'')+'">'+x[1]+'</button>'}).join('')}
+setInterval(function(){qi++;if(S.tab==='hari'){var e=document.getElementById('qb');if(e){e.innerHTML=quoteInner();trEl(e)}}},60000);
+
+var DZI=[{"t": ["Ayat Kursi", "Ayat al-Kursi", "آية الكرسي"], "r": 1, "a": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ", "m": "Ayat tentang keagungan Allah: Dia Maha Hidup dan terus mengurus makhluk-Nya, tidak mengantuk dan tidak tidur, memiliki langit dan bumi, ilmu-Nya meliputi segala sesuatu, dan Dia Maha Tinggi lagi Maha Agung.", "s": "QS. Al-Baqarah: 255"}, {"t": ["Surat Al-Ikhlas", "Surah Al-Ikhlas", "سورة الإخلاص"], "r": 3, "a": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nقُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", "m": "Katakanlah: Dialah Allah Yang Maha Esa. Allah tempat bergantung segala sesuatu. Dia tidak beranak dan tidak diperanakkan, dan tidak ada satu pun yang setara dengan-Nya.", "s": "HR. Abu Dawud dan Tirmidzi"}, {"t": ["Surat Al-Falaq", "Surah Al-Falaq", "سورة الفلق"], "r": 3, "a": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", "m": "Katakanlah: Aku berlindung kepada Tuhan yang menguasai waktu subuh, dari kejahatan makhluk-Nya, dari kejahatan malam apabila gelap gulita, dari kejahatan tukang sihir yang meniup buhul-buhul, dan dari kejahatan orang yang dengki apabila ia dengki.", "s": "HR. Abu Dawud dan Tirmidzi"}, {"t": ["Surat An-Nas", "Surah An-Nas", "سورة الناس"], "r": 3, "a": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nقُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَهِ النَّاسِ، مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ، الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ، مِنَ الْجِنَّةِ وَالنَّاسِ", "m": "Katakanlah: Aku berlindung kepada Tuhan manusia, Raja manusia, sembahan manusia, dari kejahatan bisikan setan yang bersembunyi, yang membisikkan kejahatan ke dalam dada manusia, dari golongan jin dan manusia.", "s": "HR. Abu Dawud dan Tirmidzi"}, {"t": ["Doa memohon kebaikan hari ini (pagi)", "Dua for the good of this day (morning)", "دعاء خير هذا اليوم (الصباح)"], "r": 1, "a": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِيْ هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِيْ هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوْذُ بِكَ مِنَ الْكَسَلِ وَسُوْءِ الْكِبَرِ، رَبِّ أَعُوْذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "m": "Kami memasuki pagi dan kerajaan hanya milik Allah; segala puji bagi Allah. Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya; milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Ya Tuhanku, aku memohon kebaikan hari ini dan kebaikan sesudahnya, dan berlindung kepada-Mu dari keburukan hari ini dan keburukan sesudahnya. Ya Tuhanku, aku berlindung dari kemalasan dan usia tua yang buruk, serta dari azab neraka dan azab kubur.", "s": "HR. Muslim"}, {"t": ["Doa berserah diri (pagi)", "Dua of reliance (morning)", "دعاء التوكل (الصباح)"], "r": 1, "a": "اَللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ وَإِلَيْكَ النُّشُوْرُ", "m": "Ya Allah, dengan pertolongan-Mu kami memasuki pagi dan memasuki petang, dengan-Mu kami hidup dan mati, dan kepada-Mu kami dibangkitkan.", "s": "HR. Tirmidzi"}, {"t": ["Sayyidul Istighfar", "Sayyid al-Istighfar", "سيد الاستغفار"], "r": 1, "a": "اَللَّهُمَّ أَنْتَ رَبِّيْ لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِيْ وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ لَكَ بِذَنْبِيْ فَاغْفِرْ لِيْ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوْبَ إِلاَّ أَنْتَ.", "m": "Ya Allah, Engkau Tuhanku, tiada tuhan selain Engkau. Engkau menciptakanku dan aku hamba-Mu; aku menepati janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu atasku dan mengakui dosaku, maka ampunilah aku, karena tidak ada yang mengampuni dosa selain Engkau.", "s": "HR. Bukhari"}, {"t": ["Doa kesehatan badan, pendengaran, dan penglihatan", "Dua for well-being of body, hearing, and sight", "دعاء العافية في البدن والسمع والبصر"], "r": 3, "a": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ، اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ، اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ، لاَ إِلَهَ إِلاَّ أَنْتَ. اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ", "m": "Ya Allah, sehatkanlah badanku, pendengaranku, dan penglihatanku; tiada tuhan selain Engkau. Ya Allah, aku berlindung kepada-Mu dari kekufuran dan kefakiran, dan dari azab kubur; tiada tuhan selain Engkau.", "s": "HR. Abu Dawud"}, {"t": ["Doa ampunan dan keselamatan", "Dua for pardon and safety", "دعاء العفو والعافية"], "r": 1, "a": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَاْلآخِرَةِ، اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمَالِيْ اللَّهُمَّ اسْتُرْ عَوْرَاتِى وَآمِنْ رَوْعَاتِى. اَللَّهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِيْ، وَعَنْ يَمِيْنِيْ وَعَنْ شِمَالِيْ، وَمِنْ فَوْقِيْ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ", "m": "Ya Allah, aku memohon ampunan dan keselamatan di dunia dan akhirat, dalam agama, dunia, keluarga, dan hartaku. Ya Allah, tutupilah aibku dan tenteramkan rasa takutku. Ya Allah, jagalah aku dari depan, belakang, kanan, kiri, dan atas; aku berlindung dengan keagungan-Mu agar tidak dibinasakan dari arah bawahku.", "s": "HR. Abu Dawud dan Ibnu Majah"}, {"t": ["Doa perlindungan dari keburukan diri dan setan", "Dua for protection from the evil of oneself and Satan", "دعاء الاستعاذة من شر النفس والشيطان"], "r": 1, "a": "اَللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَاْلأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ، أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ أَنْتَ، أَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِيْ، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِيْ سُوْءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ", "m": "Ya Allah, Yang Mengetahui yang gaib dan yang nyata, Pencipta langit dan bumi, Tuhan dan Penguasa segala sesuatu. Aku bersaksi tiada tuhan selain Engkau. Aku berlindung kepada-Mu dari keburukan diriku, dari keburukan setan dan ajakannya kepada syirik, dan dari melakukan kejahatan atas diriku atau menyeretnya kepada seorang muslim.", "s": "HR. Tirmidzi dan Abu Dawud"}, {"t": ["Doa terhindar dari marabahaya", "Dua for protection from harm", "دعاء الوقاية من الضرر"], "r": 3, "a": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي اْلأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيْعُ الْعَلِيْمُ", "m": "Dengan nama Allah yang bersama nama-Nya tidak ada sesuatu pun di bumi dan di langit yang membahayakan; Dia Maha Mendengar lagi Maha Mengetahui.", "s": "HR. Abu Dawud dan Tirmidzi"}, {"t": ["Doa keridhaan", "Dua of contentment", "دعاء الرضا"], "r": 3, "a": "رَضِيْتُ بِاللَّهِ رَبًّا، وَبِاْلإِسْلاَمِ دِيْنًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا", "m": "Aku ridha Allah sebagai Tuhan, Islam sebagai agama, dan Muhammad shallallahu alaihi wa sallam sebagai nabi.", "s": "HR. Abu Dawud dan Tirmidzi"}, {"t": ["Doa memohon pertolongan", "Dua for help", "دعاء الاستغاثة"], "r": 1, "a": "يَا حَيُّ يَا قَيُّوْمُ بِرَحْمَتِكَ أَسْتَغِيْثُ، أَصْلِحْ لِيْ شَأْنِيْ كُلَّهُ وَلاَ تَكِلْنِيْ إِلَى نَفْسِيْ طَرْفَةَ عَيْنٍ", "m": "Wahai Yang Maha Hidup, wahai Yang Maha Mengurus makhluk-Nya, dengan rahmat-Mu aku memohon pertolongan. Perbaikilah seluruh urusanku dan jangan serahkan aku kepada diriku sendiri sekejap mata pun.", "s": "HR. Al-Hakim"}, {"t": ["Doa fitrah (pagi)", "Dua of the natural disposition (morning)", "دعاء الفطرة (الصباح)"], "r": 1, "a": "أَصْبَحْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ وَعَلَى كَلِمَةِ اْلإِخْلاَصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ، حَنِيْفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ", "m": "Kami memasuki pagi di atas fitrah Islam dan kalimat ikhlas, di atas agama nabi kami Muhammad shallallahu alaihi wa sallam, dan di atas millah bapak kami Ibrahim yang lurus lagi berserah diri, dan beliau bukan termasuk orang musyrik.", "s": "HR. Ahmad"}, {"t": ["Tahlil", "Tahlil", "التهليل"], "r": 100, "a": "لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ.", "m": "Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu.", "s": "HR. Bukhari dan Muslim"}, {"t": ["Dzikir pemberat timbangan", "Dhikr that weighs heavy on the scale", "ذكر يثقل الميزان"], "r": 3, "a": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ وَمِدَادَ كَلِمَاتِهِ", "m": "Mahasuci Allah dan segala puji bagi-Nya, sebanyak makhluk-Nya, sebesar keridhaan-Nya, seberat Arsy-Nya, dan sebanyak tinta kalimat-kalimat-Nya.", "s": "HR. Muslim"}, {"t": ["Doa ilmu yang bermanfaat", "Dua for beneficial knowledge", "دعاء العلم النافع"], "r": 1, "a": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً", "m": "Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.", "s": "HR. Ibnu Majah"}, {"t": ["Tasbih dan tahmid", "Tasbih and tahmid", "التسبيح والتحميد"], "r": 100, "a": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ", "m": "Mahasuci Allah dan segala puji bagi-Nya.", "s": "HR. Muslim"}, {"t": ["Istighfar", "Istighfar", "الاستغفار"], "r": 100, "a": "أَسْتَغْفِرُ اللَّهَ وَأَتُوْبُ إِلَيْهِ", "m": "Aku memohon ampun kepada Allah dan bertobat kepada-Nya.", "s": "HR. Muslim"}, {"t": ["Doa memohon kebaikan malam ini (petang)", "Dua for the good of this night (evening)", "دعاء خير هذه الليلة (المساء)"], "r": 1, "a": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ", "m": "Kami memasuki petang dan kerajaan hanya milik Allah; segala puji bagi Allah. Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya; milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Ya Tuhanku, aku memohon kebaikan malam ini dan kebaikan sesudahnya, dan berlindung kepada-Mu dari keburukan malam ini dan keburukan sesudahnya. Ya Tuhanku, aku berlindung dari kemalasan dan usia tua yang buruk, serta dari azab neraka dan azab kubur.", "s": "HR. Muslim"}, {"t": ["Doa berserah diri (petang)", "Dua of reliance (evening)", "دعاء التوكل (المساء)"], "r": 1, "a": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيْرُ", "m": "Ya Allah, dengan pertolongan-Mu kami memasuki petang dan memasuki pagi, dengan-Mu kami hidup dan mati, dan kepada-Mu tempat kembali.", "s": "HR. Tirmidzi"}, {"t": ["Doa fitrah (petang)", "Dua of the natural disposition (evening)", "دعاء الفطرة (المساء)"], "r": 1, "a": "أَمْسَيْنَا عَلَى فِطْرَةِ اْلإِسْلاَمِ وَعَلَى كَلِمَةِ اْلإِخْلاَصِ، وَعَلَى دِيْنِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِيْنَا إِبْرَاهِيْمَ، حَنِيْفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِيْنَ", "m": "Kami memasuki petang di atas fitrah Islam dan kalimat ikhlas, di atas agama nabi kami Muhammad shallallahu alaihi wa sallam, dan di atas millah bapak kami Ibrahim yang lurus lagi berserah diri, dan beliau bukan termasuk orang musyrik.", "s": "HR. Ahmad"}, {"t": ["Doa perlindungan dengan kalimat Allah (petang)", "Dua of seeking refuge in Allah’s words (evening)", "دعاء الاستعاذة بكلمات الله (المساء)"], "r": 3, "a": "أَعُوْذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "m": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan makhluk yang Dia ciptakan.", "s": "HR. Muslim dan Tirmidzi"}, {"t": ["Istighfar dan doa salam", "Istighfar and the dua of peace", "الاستغفار ودعاء السلام"], "r": 1, "a": "أَسْتَغْفِرُ اللهَ ×3 اَللَّهُمَّ أَنْتَ السَّلاَمُ، وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَاْلإِكْرَامِ", "m": "Aku memohon ampun kepada Allah (3 kali). Ya Allah, Engkau Maha Pemberi Keselamatan dan dari-Mu keselamatan; Mahasuci Engkau wahai Pemilik keagungan dan kemuliaan.", "s": "HR. Muslim"}, {"t": ["Tahlil dan doa tidak ada yang menghalangi pemberian-Nya", "Tahlil and the dua of Allah’s giving", "التهليل ودعاء العطاء"], "r": 1, "a": "لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ، اَللَّهُمَّ لاَ مَانِعَ لِمَا أَعْطَيْتَ، وَلاَ مُعْطِيَ لِمَا مَنَعْتَ، وَلاَ يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ", "m": "Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya; milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Ya Allah, tidak ada yang dapat menghalangi apa yang Engkau berikan dan tidak ada yang dapat memberi apa yang Engkau halangi; kekayaan atau kedudukan seseorang tidak berguna baginya dari (azab)-Mu.", "s": "HR. Bukhari dan Muslim"}, {"t": ["Tahlil dan pujian kepada Allah", "Tahlil and praise of Allah", "التهليل والثناء على الله"], "r": 1, "a": "لاَ إِلهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلى كُلِّ شَيْءٍ قَدِيْرٌ، لاَ حَوْلَ وَلاَ قُوَّةَ إِلاَّ بِاللهِ، لاَ إِلهَ إِلاَّ اللهُ، وَلاَ نَعْبُدُ إِلاَّ إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ، وَلَهُ الثَّنَاءُ الْحَسَنُ، لاَ إِلهَ إِلاَّ اللهُ مُخْلِصِيْنَ لَهُ الدِّيْنَ وَلَوْ كَرِهَ الْكَافِرُوْنَ", "m": "Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya; milik-Nya kerajaan dan pujian, dan Dia Mahakuasa. Tiada daya dan kekuatan kecuali dengan Allah. Kami tidak menyembah selain Dia; milik-Nya nikmat, karunia, dan pujian yang baik. Kami memurnikan agama bagi-Nya meskipun orang-orang kafir membencinya.", "s": "HR. Muslim"}, {"t": ["Tahlil sepuluh kali", "Tahlil ten times", "التهليل عشر مرات"], "r": 10, "a": "لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِيْ وَيُمِيْتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ", "m": "Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya; milik-Nya kerajaan dan pujian, Dia menghidupkan dan mematikan, dan Dia Mahakuasa atas segala sesuatu.", "s": "HR. Tirmidzi dan Ahmad"}, {"t": ["Doa memohon dibantu berzikir dan bersyukur", "Dua for help in remembrance and gratitude", "دعاء الإعانة على الذكر والشكر"], "r": 1, "a": "اَللّهُمَّ أَعِنِّيْ عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", "m": "Ya Allah, bantulah aku untuk mengingat-Mu, bersyukur kepada-Mu, dan beribadah kepada-Mu dengan baik.", "s": "HR. Abu Dawud dan Nasai"}, {"t": ["Tasbih (Subhanallah)", "Tasbih (Subhanallah)", "التسبيح (سبحان الله)"], "r": 33, "a": "سُبْحَانَ اللهِ", "m": "Mahasuci Allah.", "s": "HR. Muslim"}, {"t": ["Tahmid (Alhamdulillah)", "Tahmid (Alhamdulillah)", "التحميد (الحمد لله)"], "r": 33, "a": "الْحَمْدُ لِلَّهِ", "m": "Segala puji bagi Allah.", "s": "HR. Muslim"}, {"t": ["Takbir (Allahu Akbar)", "Takbir (Allahu Akbar)", "التكبير (الله أكبر)"], "r": 33, "a": "اللهُ أَكْبَرُ", "m": "Allah Mahabesar.", "s": "HR. Muslim"}, {"t": ["Tahlil penggenap seratus", "Tahlil to complete one hundred", "التهليل لتمام المئة"], "r": 1, "a": "لاَ إِلَهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ", "m": "Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya; milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu.", "s": "HR. Muslim"}, {"t": ["Doa setelah salat Subuh", "Dua after the Fajr prayer", "دعاء بعد صلاة الفجر"], "r": 1, "a": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلاً مُتَقَبَّلاً", "m": "Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.", "s": "HR. Ibnu Majah"}, {"t": ["Doa keluar rumah", "Dua when leaving home", "دعاء الخروج من المنزل"], "r": 1, "a": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِااللَّهِ", "m": "Dengan nama Allah, aku bertawakal kepada Allah, tiada daya dan kekuatan kecuali dengan pertolongan Allah.", "s": "HR. Abu Dawud dan Tirmidzi"}, {"t": ["Doa singgah di tempat asing", "Dua when stopping at an unfamiliar place", "دعاء النزول في مكان جديد"], "r": 1, "a": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "m": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan makhluk yang Dia ciptakan.", "s": "HR. Muslim"}, {"t": ["Doa berbuka puasa", "Dua for breaking the fast", "دعاء الإفطار"], "r": 1, "a": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللَّهُ", "m": "Rasa haus telah hilang, urat-urat telah basah, dan pahala telah tetap insya Allah.", "s": "HR. Abu Dawud"}];
+var DZG=[[["Dzikir Pagi", "Morning Dhikr", "أذكار الصباح"], [[0, null], [1, null], [2, null], [3, null], [4, null], [5, null], [6, null], [7, null], [8, null], [9, null], [10, null], [11, null], [12, null], [13, null], [14, null], [15, null], [16, null], [17, null], [18, null]]], [["Dzikir Petang", "Evening Dhikr", "أذكار المساء"], [[0, null], [1, null], [2, null], [3, null], [19, null], [20, null], [6, null], [7, null], [8, null], [9, null], [10, null], [11, null], [12, null], [21, null], [14, null], [17, null], [18, null], [22, null]]], [["Dzikir Setelah Salat", "Dhikr After Prayer", "أذكار بعد الصلاة"], [[23, null], [24, null], [25, null], [26, null], [27, null], [28, null], [29, null], [30, null], [31, null], [1, 1], [2, 1], [3, 1], [0, 1], [32, null]]], [["Doa Harian Sesuai Sunnah", "Daily Duas from the Sunnah", "أدعية يومية من السنة"], [[33, null], [34, null], [35, null]]]];
+
+D['Arti']=['Meaning','المعنى'];D['Sumber']=['Source','المصدر'];
+D['Daftar dzikir ini disusun mengikuti rujukan yang umum dipakai. Teks Arab dan sumbernya sebaiknya diperiksa ulang oleh guru sebelum dibagikan.']=['This dhikr list follows commonly used references. Please have the Arabic text and sources checked by a teacher before sharing.','أُعدّت قائمة الأذكار هذه وفق المراجع الشائعة. يُرجى مراجعة النص العربي والمصادر مع معلّم قبل مشاركتها.'];
+function pk(a){return S.lg==='en'?a[1]:S.lg==='ar'?a[2]:a[0]}
+function doaSunnah(){
+  var h='';
+  DZG.forEach(function(g,gi){
+    h+='<div class="card" data-grp="1"><h2>'+esc(pk(g[0]))+'</h2>';
+    g[1].forEach(function(e,ii){
+      var x=DZI[e[0]],r=e[1]||x.r,sx=(x.t.join(' ')+' '+g[0].join(' ')+' '+x.m+' '+x.a.replace(/[ً-ْٰـ]/g,'')).toLowerCase();
+      h+='<details data-s="'+esc(sx)+'"><summary>'+esc(pk(x.t))+(r>1?' · '+r+'×':'')+'</summary><div dir="rtl" lang="ar" style="font-size:22px;line-height:2.1;text-align:right;margin:8px 0">'+esc(x.a).replace(/\n/g,'<br>')+'</div><p class="mu">Dibaca '+r+' kali</p>'+cnt(gi,ii,r)+'<p><b>Arti</b><br>'+esc(x.m)+'</p><p class="mu"><span>Sumber</span>: <span>'+esc(srcTr(x.s))+'</span></p></details>';
+    });
+    h+='</div>';
+  });
+  return h;
+}
+/* ===== Fitur tambahan: PIN, pengingat, cadangan otomatis, penghitung dzikir, belanja, anggaran, tabungan ===== */
+var SK=(function(){var k=[],n=2,c=0;while(c<64){var p=true;for(var i=2;i*i<=n;i++){if(n%i===0){p=false;break}}if(p){k.push(Math.floor((Math.pow(n,1/3)%1)*4294967296));c++}n++}return k})();
+var SH0=(function(){var h=[],n=2,c=0;while(c<8){var p=true;for(var i=2;i*i<=n;i++){if(n%i===0){p=false;break}}if(p){h.push(Math.floor((Math.sqrt(n)%1)*4294967296));c++}n++}return h})();
+function sha256(s){
+  var b=unescape(encodeURIComponent(s)),l=b.length,w=[],i,j;
+  for(i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);
+  w[l>>2]|=0x80<<(24-(l%4)*8);
+  w[((((l+8)>>6)+1)<<4)-1]=l*8;
+  var H=SH0.slice(),W=new Array(64);
+  for(i=0;i<w.length;i+=16){
+    var a=H[0],bb=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(j=0;j<64;j++){
+      if(j<16)W[j]=w[i+j]|0;else{var x=W[j-15],y=W[j-2];W[j]=(W[j-16]+(((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3))+W[j-7]+(((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10)))|0}
+      var t1=(h+(((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)))+((e&f)^(~e&g))+SK[j]+W[j])|0;
+      var t2=((((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)))+((a&bb)^(a&c)^(bb&c)))|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+    H[0]=(H[0]+a)|0;H[1]=(H[1]+bb)|0;H[2]=(H[2]+c)|0;H[3]=(H[3]+d)|0;H[4]=(H[4]+e)|0;H[5]=(H[5]+f)|0;H[6]=(H[6]+g)|0;H[7]=(H[7]+h)|0}
+  return H.map(function(v){return ('00000000'+(v>>>0).toString(16)).slice(-8)}).join('')
+}
+function rnd(){return Math.random().toString(36).slice(2,10)}
+function amt(id){var n=parseInt(val(id).replace(/\D/g,''),10);return n>0?n:0}
+
+/* ---- PIN ---- */
+var unl=false,wasUnl=false,pmsg='',pfail=0,pwait=0,precov=false,psm='';
+function isLocked(){return !!S.pin&&!unl}
+function pinH(p){return sha256(S.pin.s+':'+p)}
+function lockBody(){
+  return '<div><input type="password" inputmode="numeric" maxlength="6" id="pu" placeholder="Masukkan PIN" autocomplete="off"><div class="row"><button data-a="pu" style="width:100%">Buka kunci</button></div>'+(pmsg?'<div class="tip">'+esc(pmsg)+'</div>':'')+(precov?'<input type="text" id="pr" placeholder="Kata pemulihan" maxlength="30" autocomplete="off"><div class="row"><button class="g" data-a="prs" style="width:100%">Atur ulang PIN</button></div>':'<div class="row"><button class="x" data-a="plf">Lupa PIN</button></div>')+'</div>';
+}
+function lockCard(){return '<div class="card"><h2>Bagian ini dikunci</h2>'+lockBody()+'</div>'}
+
+/* ---- Pengingat ---- */
+var rdue=[],rsnz={},rnotif={},rmsg='',rsg='';
+function mins(h){var p=h.split(':');return (+p[0])*60+(+p[1])}
+function showBar(){
+  var rb=document.getElementById('rbar');if(!rb)return;
+  var rl=welcomeOn()?[]:rdue;rb.innerHTML=rl.map(function(r){return '<div class="rbi"><span>🔔 <span>Waktunya</span>: <span>'+esc(r.t)+'</span> ('+esc(r.h)+')</span><button data-a="rok" data-i="'+r.id+'">Sudah</button><button class="g" data-a="rsn" data-i="'+r.id+'">10 menit lagi</button></div>'}).join('');
+  trEl(rb);document.body.style.paddingTop=rl.length?rb.offsetHeight+'px':'';
+}
+function chk(){
+  var t=new Date(),nm=t.getHours()*60+t.getMinutes(),k=key(),due=[];
+  S.rm.forEach(function(r){
+    if(!r.on||!/^\d\d:\d\d$/.test(r.h))return;
+    var m=mins(r.h);
+    if(nm>=m&&nm-m<=120&&S.rf[r.id]!==k&&!(rsnz[r.id]>Date.now()))due.push(r);
+  });
+  if(S.pr){try{var L2=S.loc||{la:-6.2088,lo:106.8456};salat(L2.la,L2.lo,t).forEach(function(p){if(p[0]==='Terbit')return;var m2=mins(p[1]);if(nm>=m2&&nm-m2<=45&&S.rf['p'+p[0]]!==k&&!(rsnz['p'+p[0]]>Date.now()))due.push({id:'p'+p[0],t:'Salat '+p[0],h:p[1]})})}catch(e){}}
+  var sg=due.map(function(r){return r.id}).join(',');
+  if(sg!==rsg){rsg=sg;rdue=due;showBar()}
+  due.forEach(function(r){
+    var nk=r.id+'@'+k;
+    if(rnotif[nk])return;rnotif[nk]=1;
+    try{if(typeof Notification!=='undefined'&&Notification.permission==='granted')new Notification(tt(r.t)+' '+r.h)}catch(e){}
+    try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate([80,60,80])}catch(e){}
+  });
+}
+
+/* ---- Cadangan otomatis ---- */
+var bkS='checking',bkLast='',bkDb=null,bkBusy=false,bkDirty=false,bkSent='',bkHold=false,bkOffer=null,bkT=null,abconf=0,abmsg='';
+function localEmpty(){
+  var n=S.ideas.length+S.fn.length+S.rc.length+S.bk.length+S.tl.length+S.sy.length+S.ow.length+S.dy.length+S.yt.length+S.ol.length+S.log.length+S.sh.length+S.sv.length;
+  var dd=0;for(var k in S.days){if(active(S.days[k]))dd++}
+  return n===0&&dd===0;
+}
+function snap(){return JSON.stringify(S,function(k,v){return k==='tab'?undefined:v})}
+function fmtT(iso){var t=new Date(iso);if(isNaN(t))return '';return t.getDate()+'/'+(t.getMonth()+1)+' pukul '+two(t.getHours())+':'+two(t.getMinutes())}
+function bkText(){
+  if(bkS==='ok')return '<span>Aktif.</span> '+(bkLast&&fmtT(bkLast)?'<span>Terakhir dicadangkan</span>: '+esc(fmtT(bkLast)):'<span>Belum ada cadangan.</span>');
+  if(bkS==='off')return '<span>Cadangan otomatis belum tersedia di tampilan ini. Pakai cadangan manual di tab Riwayat.</span>';
+  if(bkS==='err')return '<span>Cadangan otomatis gagal. Coba lagi nanti atau pakai cadangan manual di tab Riwayat.</span>';
+  if(bkS==='full')return '<span>Data terlalu besar untuk cadangan otomatis. Pakai cadangan manual di tab Riwayat.</span>';
+  return '<span>Menghubungkan ke penyimpanan…</span>';
+}
+function updateAb(){var e=document.getElementById('abst');if(e){e.innerHTML=bkText();trEl(e)}}
+function schedBk(){if(!bkDb||bkHold||!S.ab)return;clearTimeout(bkT);bkT=setTimeout(function(){doBk(false)},5000)}
+function doBk(force){
+  if(!bkDb||(bkHold&&!force)||(!S.ab&&!force))return;
+  if(bkBusy){bkDirty=true;return}
+  var js=snap();
+  if(!force&&js===bkSent)return;
+  if(unescape(encodeURIComponent(js)).length>245000){bkS='full';updateAb();return}
+  bkBusy=true;
+  var ts=new Date().toISOString();
+  bkDb.set({json:js,t:ts}).then(function(){bkSent=js;bkLast=ts;bkS='ok'}).catch(function(e){bkS=(e&&e.code==='quota_exceeded')?'full':'err'}).then(function(){bkBusy=false;updateAb();if(bkDirty){bkDirty=false;schedBk()}});
+}
+function applyBackup(ob){var tb=S.tab;S=Object.assign(S,ob);S.tab=tb}
+function restoreAuto(){
+  bkDb.get().then(function(sn){
+    var dt=sn.exists&&sn.data();
+    if(!dt||!dt.json){abmsg='Belum ada cadangan otomatis untuk dipulihkan.'}
+    else{try{var ob=JSON.parse(dt.json);if(!ob||typeof ob!=='object'||!ob.days)throw 0;applyBackup(ob);bkHold=false;bkOffer=null;bkSent=dt.json;abmsg='Data dipulihkan dari cadangan otomatis.'}catch(e){abmsg='Teks cadangan tidak valid.'}}
+    save();render();
+  }).catch(function(){abmsg='Cadangan otomatis gagal. Coba lagi nanti atau pakai cadangan manual di tab Riwayat.';render()});
+}
+function autoInit(){
+  var cl=window.claude;
+  if(!cl||!cl.use){bkS='off';return}
+  Promise.all([cl.use('db'),cl.use('user')]).then(function(r){
+    var db=r[0],us=r[1];
+    if(!db||!us){bkS='off';return}
+    return us.id().then(function(id){
+      if(!id){bkS='off';return}
+      bkDb=db.doc('data/users/'+id+'/backup');
+      return bkDb.get().then(function(sn){
+        var dt=sn.exists&&sn.data();
+        if(dt&&dt.json){bkLast=dt.t||'';bkSent=dt.json;if(localEmpty()){bkHold=true;bkOffer=dt.json}}
+        bkS='ok';
+      });
+    });
+  }).catch(function(){bkS='err'}).then(function(){
+    if(S.tab==='setelan')render();else if(bkOffer&&S.tab==='hari')render();
+    if(S.ab&&!bkHold)schedBk();
+  });
+}
+function offerCard(){return '<div class="card"><h2>Cadangan ditemukan</h2><p>Perangkat ini masih kosong, tetapi ada cadangan otomatis dari akunmu. Pulihkan sekarang?</p><div class="opts"><button data-a="abofr">Pulihkan</button><button class="g" data-a="abnew">Mulai baru</button></div></div>'}
+
+/* ---- Penghitung dzikir ---- */
+function cnt(gi,ii,r){
+  var k='g'+gi+'i'+ii,c=(day().dz[k]||0);
+  return '<div class="row"><button class="dzc'+(c>=r?' g':'')+'" data-a="dzc" data-i="'+k+'" data-n="'+r+'" style="flex:1;min-height:56px;font-size:18px"><span>Ketuk</span> <b class="c">'+c+'</b> / '+r+'</button><button class="x" data-a="dzr" data-i="'+k+'">Ulang</button></div>';
+}
+
+/* ---- Daftar belanja ---- */
+var shn=null;
+function ingList(t){return String(t||'').split(/\n|;|,\s+/).map(function(s){return s.replace(/^[\s\-•*·]+/,'').replace(/^\d+[.)]\s+/,'').trim()}).filter(function(s){return s.length>1})}
+function vBelanja(){
+  var h='<div class="card"><h2>Daftar belanja</h2>';
+  if(!S.sh.length)h+='<p class="mu">Belum ada belanjaan. Tambah manual, atau dari resep di bawah.</p>';
+  S.sh.forEach(function(x,i){h+=item(x.d,'shd',i,x.t,'shx')});
+  h+=add('Tambah belanjaan','shi','sha');
+  if(S.sh.some(function(x){return x.d}))h+='<div class="row"><button class="g" data-a="shc" style="width:100%">Hapus yang sudah dibeli</button></div>';
+  if(shn!==null){h+=shn?'<div class="tip"><b>'+shn+'</b> <span>bahan ditambahkan ke daftar belanja</span></div>':'<div class="tip">Tidak ada bahan baru untuk ditambahkan.</div>';shn=null}
+  return h+'</div>';
+}
+
+/* ---- Anggaran dan tabungan ---- */
+function bar(p,over){return '<div class="pb'+(over?' over':'')+'"><i style="width:'+Math.max(0,Math.min(100,Math.round(p)))+'%"></i></div>'}
+function spentBy(cat){var mo=key().slice(0,7),n=0;S.fn.forEach(function(x){if(x.j==='out'&&x.c===cat&&x.k.slice(0,7)===mo)n+=x.a});return n}
+function vAnggaran(){
+  var cats=COUT.slice(0,-1).concat(S.kc.out,['Lainnya']),h='<div class="card"><h2>Anggaran bulanan</h2><p class="mu">Rencana batas pengeluaran per jenis untuk bulan ini. Cukup jadi panduan, bukan hukuman.</p>',any=false,ts=0,tl=0;
+  cats.forEach(function(c){
+    var l=S.bg[c];if(!l)return;any=true;
+    var sp=spentBy(c);ts+=sp;tl+=l;
+    h+='<div style="margin:10px 0"><div class="it" style="border:0;padding:0"><b style="flex:1">'+esc(c)+'</b><button class="x" data-a="bgx" data-i="'+esc(c)+'" aria-label="Hapus anggaran">✕</button></div>'+bar(sp/l*100,sp>l)+'<div class="mu"><span>Terpakai</span> '+rp(sp)+' <span>dari</span> '+rp(l)+' · '+(sp>l?'<span>Melebihi</span> '+rp(sp-l):'<span>Sisa</span> '+rp(l-sp))+'</div></div>';
+  });
+  if(any)h+='<div class="it"><b style="flex:1">Total</b><span class="mu"><span>Terpakai</span> '+rp(ts)+' <span>dari</span> '+rp(tl)+'</span></div>';
+  else h+='<p class="mu">Belum ada anggaran. Pilih jenis pengeluaran dan isi batasnya.</p>';
+  h+='<div><select id="bgc" aria-label="Jenis">';
+  cats.forEach(function(c){h+='<option value="'+esc(c)+'">'+esc(c)+'</option>'});
+  h+='</select><input type="text" inputmode="numeric" id="bga" placeholder="Batas bulanan, misal 500000" maxlength="12"><div class="row"><button data-a="bgs" style="width:100%">Atur anggaran</button></div></div>';
+  return h+'</div>';
+}
+function vTabungan(){
+  var h='<div class="card"><h2>Target tabungan</h2>';
+  if(!S.sv.length)h+='<p class="mu">Belum ada target. Tulis tujuanmu, misalnya dana darurat atau liburan.</p>';
+  S.sv.forEach(function(g,i){
+    var p=g.g?g.s/g.g*100:0;
+    h+='<div style="margin:12px 0"><div class="it" style="border:0;padding:0"><b style="flex:1">'+esc(g.n)+'</b><button class="x" data-a="svx" data-i="'+i+'" aria-label="Hapus target">✕</button></div>'+bar(p,false)+'<div class="mu"><span>Terkumpul</span> '+rp(g.s)+' <span>dari</span> '+rp(g.g)+' ('+Math.min(100,Math.round(p))+'%)</div>'+(g.s>=g.g?'<div class="tip">Target tercapai!</div>':'')+'<div class="row"><input type="text" inputmode="numeric" id="sa'+i+'" placeholder="Tambah tabungan, misal 100000" maxlength="12"><button class="g" data-a="sva" data-i="'+i+'">Tambah</button></div></div>';
+  });
+  h+='<h2 style="margin-top:14px">Target baru</h2><div><input type="text" id="svn" placeholder="Nama target, misal: Dana darurat" maxlength="60"><input type="text" inputmode="numeric" id="svt" placeholder="Jumlah target, misal 5000000" maxlength="14"><div class="row"><button data-a="svb" style="width:100%">Simpan target</button></div></div><p class="mu" style="margin-top:8px">Catatan tabungan terpisah dari catatan pemasukan dan pengeluaran.</p></div>';
+  return h;
+}
+function vHari1(){
+  var h=vHari0();
+  if(isLocked())h=h.replace(/<div class="card"><h2>Mood dan energi sekarang<\/h2>[\s\S]*?(?=<div class="card"><h2>Tiga hal utama hari ini<\/h2>)/,function(){return lockCard()});
+  if(bkOffer)h=offerCard()+h;
+  return h;
+}
+function vUang(){
+  if(isLocked())return '<h1>Keuangan</h1>'+lockCard();
+  var h0=vUang0(),ins=vAnggaran()+vTabungan(),mk='<div class="card"><h2>Rekap per bulan</h2>',i=h0.indexOf(mk);
+  if(i<0)i=h0.indexOf('<div class="card"><h2>Riwayat</h2>');
+  return i<0?h0+ins:h0.slice(0,i)+ins+h0.slice(i);
+}
+function vSetelan(){
+  var h='<h1>Setelan</h1><div class="card"><h2>Bahasa</h2><div class="row" style="flex-wrap:wrap">'+langBtns()+'</div></div><div class="card"><h2>Tema warna</h2><div class="dots">'+dots()+'</div></div><p class="mu">Pengingat, kunci PIN, dan cadangan otomatis.</p>';
+  h+='<div class="card"><h2>Pengingat</h2><p class="mu">Pengingat muncul di layar saat aplikasi terbuka. Saat nanti jadi aplikasi Android, pengingat akan berbunyi walau aplikasi tertutup.</p>';
+  S.rm.forEach(function(r){h+='<div class="it"><label><input type="checkbox" data-a="rmt" data-i="'+r.id+'"'+(r.on?' checked':'')+'><span>'+esc(r.t)+'</span></label><input type="time" value="'+esc(r.h)+'" data-rt="'+r.id+'" aria-label="Jam"><button class="x" data-a="rmx" data-i="'+r.id+'" aria-label="Hapus">✕</button></div>'});
+  h+='<div><input type="text" id="rn1" placeholder="Nama pengingat" maxlength="50"><div class="row"><input type="time" id="rn2" value="08:00" aria-label="Jam"><button data-a="rma">Tambah</button></div></div>';
+  h+='<div class="row"><button class="g" data-a="rnp" style="width:100%">Izinkan notifikasi layar</button></div>'+(rmsg?'<div class="tip">'+esc(rmsg)+'</div>':'')+'</div>';
+  h+=vRutinSet();
+  h+='<div class="card"><h2>Kunci PIN</h2>';
+  if(!S.pin){
+    h+='<p class="mu">Lindungi catatan mood dan keuangan dengan PIN 4 sampai 6 angka.</p><div><input type="password" inputmode="numeric" maxlength="6" id="np1" placeholder="PIN baru" autocomplete="off"><input type="password" inputmode="numeric" maxlength="6" id="np2" placeholder="Ulangi PIN" autocomplete="off"><input type="text" id="nrw" placeholder="Kata pemulihan (untuk lupa PIN)" maxlength="30" autocomplete="off"><div class="row"><button data-a="pset" style="width:100%">Aktifkan PIN</button></div></div>';
+  }else if(isLocked()){
+    h+=lockBody();
+  }else{
+    h+='<p class="mu">PIN aktif. Mood dan keuangan terkunci setiap aplikasi ditutup.</p><div class="row"><button class="g" data-a="plk" style="width:100%">Kunci sekarang</button></div><h2 style="margin-top:14px">Ganti PIN</h2><div><input type="password" inputmode="numeric" maxlength="6" id="cp1" placeholder="PIN baru" autocomplete="off"><input type="password" inputmode="numeric" maxlength="6" id="cp2" placeholder="Ulangi PIN" autocomplete="off"><div class="row"><button class="g" data-a="pchg" style="width:100%">Simpan PIN baru</button></div></div><div class="row"><button class="x" data-a="poff">Matikan PIN</button></div>';
+  }
+  if(psm)h+='<div class="tip">'+esc(psm)+'</div>';
+  h+='<p class="mu" style="margin-top:10px">PIN hanya penutup agar catatan tidak terlihat sekilas. Ini bukan enkripsi, jadi file cadangan tetap bisa dibaca.</p></div>';
+  if(bkS!=='off')h+='<div class="card"><h2>Cadangan otomatis</h2><p class="mu">Cadangan disimpan otomatis ke akunmu beberapa detik setelah ada perubahan, dan bisa dipulihkan di perangkat lain.</p>'+itemT(S.ab,'abt','','Cadangan otomatis aktif')+'<div class="mu" id="abst" style="margin:8px 0">'+bkText()+'</div><div class="opts"><button class="g" data-a="abnow">Cadangkan sekarang</button><button class="g" data-a="abrst">Pulihkan dari cadangan otomatis</button></div>'+(abmsg?'<div class="tip">'+esc(abmsg)+'</div>':'')+'</div>';
+  return h;
+}
+Object.assign(D,{"Setelan": ["Settings", "الإعدادات"], "Pengingat, kunci PIN, dan cadangan otomatis.": ["Reminders, PIN lock, and automatic backup.", "التذكيرات وقفل الرقم السري والنسخ الاحتياطي التلقائي."], "Pengingat": ["Reminders", "التذكيرات"], "Pengingat muncul di layar saat aplikasi terbuka. Saat nanti jadi aplikasi Android, pengingat akan berbunyi walau aplikasi tertutup.": ["Reminders appear on screen while the app is open. Once it becomes an Android app, reminders will sound even when the app is closed.", "تظهر التذكيرات على الشاشة أثناء فتح التطبيق. وعندما يصبح تطبيق أندرويد ستعمل التذكيرات حتى مع إغلاق التطبيق."], "Catat mood dan syukur": ["Log mood and gratitude", "سجّل المزاج وما تشكر الله عليه"], "Jadwal bersih-bersih": ["Cleaning schedule", "جدول التنظيف"], "Nama pengingat": ["Reminder name", "اسم التذكير"], "Jam": ["Time", "الوقت"], "Izinkan notifikasi layar": ["Allow screen notifications", "السماح بإشعارات الشاشة"], "Notifikasi diizinkan.": ["Notifications allowed.", "تم السماح بالإشعارات."], "Notifikasi tidak diizinkan atau tidak tersedia di sini.": ["Notifications are not allowed or not available here.", "الإشعارات غير مسموحة أو غير متاحة هنا."], "Waktunya": ["Time for", "حان وقت"], "Sudah": ["Done", "تم"], "10 menit lagi": ["10 more min", "بعد 10 دقائق"], "Kunci PIN": ["PIN lock", "قفل الرقم السري"], "Lindungi catatan mood dan keuangan dengan PIN 4 sampai 6 angka.": ["Protect your mood and finance notes with a 4 to 6 digit PIN.", "احمِ ملاحظات المزاج والمالية برقم سري من 4 إلى 6 أرقام."], "PIN baru": ["New PIN", "رقم سري جديد"], "Ulangi PIN": ["Repeat PIN", "أعد كتابة الرقم السري"], "Kata pemulihan (untuk lupa PIN)": ["Recovery word (if you forget the PIN)", "كلمة الاسترداد (عند نسيان الرقم)"], "Aktifkan PIN": ["Turn on PIN", "تفعيل الرقم السري"], "PIN aktif. Mood dan keuangan terkunci setiap aplikasi ditutup.": ["PIN is on. Mood and finances lock whenever the app is closed.", "الرقم السري مفعّل. يُقفل المزاج والمالية عند إغلاق التطبيق."], "Kunci sekarang": ["Lock now", "اقفل الآن"], "Ganti PIN": ["Change PIN", "تغيير الرقم السري"], "Simpan PIN baru": ["Save new PIN", "حفظ الرقم الجديد"], "Matikan PIN": ["Turn off PIN", "إيقاف الرقم السري"], "PIN hanya penutup agar catatan tidak terlihat sekilas. Ini bukan enkripsi, jadi file cadangan tetap bisa dibaca.": ["The PIN only keeps notes from being seen at a glance. It is not encryption, so backup files can still be read.", "الرقم السري مجرد ساتر حتى لا تُرى الملاحظات للوهلة الأولى. وهو ليس تشفيرًا، لذا يمكن قراءة ملفات النسخ الاحتياطي."], "Bagian ini dikunci": ["This section is locked", "هذا القسم مقفل"], "Masukkan PIN": ["Enter PIN", "أدخل الرقم السري"], "Buka kunci": ["Unlock", "فتح القفل"], "Lupa PIN": ["Forgot PIN", "نسيت الرقم السري"], "Kata pemulihan": ["Recovery word", "كلمة الاسترداد"], "Atur ulang PIN": ["Reset PIN", "إعادة تعيين الرقم السري"], "PIN salah.": ["Wrong PIN.", "الرقم السري خاطئ."], "Terlalu banyak percobaan. Coba lagi 30 detik lagi.": ["Too many attempts. Try again in 30 seconds.", "محاولات كثيرة. حاول مرة أخرى بعد 30 ثانية."], "Terlalu banyak percobaan. Coba lagi sebentar.": ["Too many attempts. Try again shortly.", "محاولات كثيرة. حاول بعد قليل."], "Kata pemulihan tidak cocok.": ["The recovery word does not match.", "كلمة الاسترداد غير مطابقة."], "PIN dihapus. Atur PIN baru di Setelan.": ["PIN removed. Set a new PIN in Settings.", "أُزيل الرقم السري. عيّن رقمًا جديدًا من الإعدادات."], "PIN harus 4 sampai 6 angka.": ["The PIN must be 4 to 6 digits.", "يجب أن يتكون الرقم السري من 4 إلى 6 أرقام."], "Kedua PIN harus sama.": ["Both PINs must match.", "يجب أن يتطابق الرقمان."], "Isi kata pemulihan, minimal 3 huruf.": ["Enter a recovery word of at least 3 characters.", "أدخل كلمة استرداد من 3 أحرف على الأقل."], "PIN berhasil diaktifkan.": ["PIN turned on.", "تم تفعيل الرقم السري."], "PIN berhasil diganti.": ["PIN changed.", "تم تغيير الرقم السري."], "PIN dimatikan.": ["PIN turned off.", "تم إيقاف الرقم السري."], "Cadangan otomatis": ["Automatic backup", "النسخ الاحتياطي التلقائي"], "Cadangan disimpan otomatis ke akunmu beberapa detik setelah ada perubahan, dan bisa dipulihkan di perangkat lain.": ["Backups are saved to your account automatically a few seconds after a change, and can be restored on another device.", "تُحفظ النسخ الاحتياطية تلقائيًا في حسابك بعد ثوانٍ من أي تغيير، ويمكن استعادتها على جهاز آخر."], "Cadangan otomatis aktif": ["Automatic backup on", "النسخ الاحتياطي التلقائي مفعّل"], "Menghubungkan ke penyimpanan…": ["Connecting to storage…", "جارٍ الاتصال بالتخزين…"], "Cadangan otomatis belum tersedia di tampilan ini. Pakai cadangan manual di tab Riwayat.": ["Automatic backup is not available in this view. Use the manual backup in the History tab.", "النسخ الاحتياطي التلقائي غير متاح في هذا العرض. استخدم النسخ اليدوي في تبويب السجل."], "Aktif.": ["Active.", "مفعّل."], "Terakhir dicadangkan": ["Last backed up", "آخر نسخة احتياطية"], "Belum ada cadangan.": ["No backup yet.", "لا توجد نسخة احتياطية بعد."], "Cadangan otomatis gagal. Coba lagi nanti atau pakai cadangan manual di tab Riwayat.": ["Automatic backup failed. Try again later or use the manual backup in the History tab.", "فشل النسخ الاحتياطي التلقائي. حاول لاحقًا أو استخدم النسخ اليدوي في تبويب السجل."], "Data terlalu besar untuk cadangan otomatis. Pakai cadangan manual di tab Riwayat.": ["The data is too large for automatic backup. Use the manual backup in the History tab.", "البيانات كبيرة جدًا للنسخ الاحتياطي التلقائي. استخدم النسخ اليدوي في تبويب السجل."], "Cadangkan sekarang": ["Back up now", "انسخ احتياطيًا الآن"], "Pulihkan dari cadangan otomatis": ["Restore from automatic backup", "استعادة من النسخ التلقائي"], "Ketuk sekali lagi untuk mengganti data sekarang dengan cadangan otomatis.": ["Tap once more to replace the current data with the automatic backup.", "اضغط مرة أخرى لاستبدال البيانات الحالية بالنسخة التلقائية."], "Data dipulihkan dari cadangan otomatis.": ["Data restored from the automatic backup.", "تمت استعادة البيانات من النسخة التلقائية."], "Belum ada cadangan otomatis untuk dipulihkan.": ["There is no automatic backup to restore yet.", "لا توجد نسخة تلقائية للاستعادة بعد."], "Cadangan ditemukan": ["Backup found", "عُثر على نسخة احتياطية"], "Perangkat ini masih kosong, tetapi ada cadangan otomatis dari akunmu. Pulihkan sekarang?": ["This device is still empty, but there is an automatic backup from your account. Restore it now?", "هذا الجهاز فارغ، لكن توجد نسخة احتياطية تلقائية من حسابك. هل تستعيدها الآن؟"], "Pulihkan": ["Restore", "استعادة"], "Mulai baru": ["Start fresh", "ابدأ من جديد"], "Ketuk": ["Tap", "اضغط"], "Ulang": ["Reset", "إعادة"], "Dzikir": ["Dhikr", "الأذكار"], "Daftar belanja": ["Shopping list", "قائمة التسوق"], "Belum ada belanjaan. Tambah manual, atau dari resep di bawah.": ["Nothing on the list yet. Add items manually, or from a recipe below.", "لا توجد مشتريات بعد. أضف يدويًا أو من وصفة أدناه."], "Tambah belanjaan": ["Add an item", "أضف غرضًا"], "Hapus yang sudah dibeli": ["Remove purchased items", "احذف ما تم شراؤه"], "bahan ditambahkan ke daftar belanja": ["ingredients added to the shopping list", "مكوّنات أُضيفت إلى قائمة التسوق"], "Tambah bahan ke daftar belanja": ["Add ingredients to shopping list", "أضف المكوّنات إلى قائمة التسوق"], "Tidak ada bahan baru untuk ditambahkan.": ["No new ingredients to add.", "لا توجد مكوّنات جديدة للإضافة."], "Anggaran bulanan": ["Monthly budget", "الميزانية الشهرية"], "Rencana batas pengeluaran per jenis untuk bulan ini. Cukup jadi panduan, bukan hukuman.": ["A planned spending limit per type for this month. A guide, not a punishment.", "حدّ إنفاق مخطط لكل نوع هذا الشهر. دليل وليس عقابًا."], "Terpakai": ["Spent", "المصروف"], "dari": ["of", "من"], "Melebihi": ["Over by", "تجاوز بمقدار"], "Total": ["Total", "الإجمالي"], "Atur anggaran": ["Set budget", "ضبط الميزانية"], "Hapus anggaran": ["Delete budget", "حذف الميزانية"], "Belum ada anggaran. Pilih jenis pengeluaran dan isi batasnya.": ["No budget yet. Pick an expense type and set its limit.", "لا توجد ميزانية بعد. اختر نوع المصروف وحدّد سقفه."], "Batas bulanan, misal 500000": ["Monthly limit, e.g. 500000", "السقف الشهري، مثل 500000"], "Target tabungan": ["Savings goals", "أهداف الادخار"], "Belum ada target. Tulis tujuanmu, misalnya dana darurat atau liburan.": ["No goals yet. Write your goal, such as an emergency fund or a holiday.", "لا توجد أهداف بعد. اكتب هدفك، مثل صندوق الطوارئ أو إجازة."], "Terkumpul": ["Saved", "المدّخر"], "Target tercapai!": ["Goal reached!", "تحقق الهدف!"], "Tambah tabungan, misal 100000": ["Add savings, e.g. 100000", "أضف مدخرات، مثل 100000"], "Target baru": ["New goal", "هدف جديد"], "Nama target, misal: Dana darurat": ["Goal name, e.g. Emergency fund", "اسم الهدف، مثل: صندوق الطوارئ"], "Jumlah target, misal 5000000": ["Target amount, e.g. 5000000", "مبلغ الهدف، مثل 5000000"], "Simpan target": ["Save goal", "حفظ الهدف"], "Catatan tabungan terpisah dari catatan pemasukan dan pengeluaran.": ["Savings records are separate from income and expense records.", "سجل الادخار منفصل عن سجل الدخل والمصروفات."], "Hapus target": ["Delete goal", "حذف الهدف"]});
+D['Tema warna']=['Color theme','لون التطبيق'];
+D['Bahasa']=['Language','اللغة'];
+/* ===== Tahap 3: hari berat, panduan awal, waktu salat, tinjauan mingguan, rutin ===== */
+var obi=0,smsg='';var LOGO='<svg class="logo" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f8f84"/><stop offset="1" stop-color="#143f48"/></linearGradient><linearGradient id="l1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e3f1c4"/><stop offset="1" stop-color="#fffaf0"/></linearGradient><linearGradient id="l2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cfe6a8"/><stop offset="1" stop-color="#f8f3df"/></linearGradient></defs><rect width="512" height="512" fill="url(#lb)"/><path d="M256 392C254 332 256 300 258 262" fill="none" stroke="#f4f0dc" stroke-width="14" stroke-linecap="round"/><path d="M258 282C204 292 150 262 140 196 206 186 252 224 258 282Z" fill="url(#l1)"/><path d="M258 262C262 196 312 146 384 148 388 224 336 270 258 262Z" fill="url(#l2)"/><circle cx="352" cy="108" r="22" fill="#f0c767"/></svg>';
+var CITIES=[['Jakarta',-6.2088,106.8456],['Bandung',-6.9175,107.6191],['Semarang',-6.9667,110.4167],['Yogyakarta',-7.7956,110.3695],['Surabaya',-7.2575,112.7521],['Denpasar',-8.65,115.2167],['Medan',3.5952,98.6722],['Banda Aceh',5.5483,95.3238],['Padang',-0.9471,100.4172],['Pekanbaru',0.5071,101.4478],['Palembang',-2.9761,104.7754],['Bandar Lampung',-5.45,105.2667],['Pontianak',-0.0263,109.3425],['Banjarmasin',-3.3194,114.5908],['Balikpapan',-1.2379,116.8529],['Makassar',-5.1477,119.4327],['Manado',1.4748,124.8421],['Mataram',-8.5833,116.1167],['Kupang',-10.1772,123.607],['Jayapura',-2.5337,140.7181]];
+var DR=Math.PI/180;
+function fx(a,b){a=a-b*Math.floor(a/b);return a<0?a+b:a}
+function jul(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(jd){var D=jd-2451545,g=fx(357.529+0.98560028*D,360),q=fx(280.459+0.98564736*D,360),L=fx(q+1.915*Math.sin(g*DR)+0.02*Math.sin(2*g*DR),360),e=23.439-0.00000036*D,RA=fx(Math.atan2(Math.cos(e*DR)*Math.sin(L*DR),Math.cos(L*DR))/DR/15,24);return [Math.asin(Math.sin(e*DR)*Math.sin(L*DR))/DR,q/15-RA]}
+function salat(la,lo,dt){
+  var tz=-dt.getTimezoneOffset()/60,jd=jul(dt.getFullYear(),dt.getMonth()+1,dt.getDate())-lo/360;
+  function mid(t){return fx(12-sunPos(jd+t)[1],24)}
+  function sat(a,t,ccw){var dc=sunPos(jd+t)[0],v=(-Math.sin(a*DR)-Math.sin(dc*DR)*Math.sin(la*DR))/(Math.cos(dc*DR)*Math.cos(la*DR));if(v>1||v<-1)return NaN;return mid(t)+(ccw?-1:1)*Math.acos(v)/DR/15}
+  var dcA=sunPos(jd+13/24)[0],asA=-Math.atan(1/(1+Math.tan(Math.abs(la-dcA)*DR)))/DR;
+  var adj=tz-lo/15,ih=2/60;
+  var T=[['Subuh',sat(20,5/24,true)+ih],['Terbit',sat(0.833,6/24,true)-ih],['Dzuhur',mid(12/24)+ih],['Asar',sat(asA,13/24,false)+ih],['Magrib',sat(0.833,18/24,false)+ih],['Isya',sat(18,18/24,false)+ih]];
+  return T.map(function(p){var h=p[1]+adj;if(isNaN(h))return [p[0],'--:--'];h=fx(h+0.5/60,24);var H=Math.floor(h),M=Math.floor((h-H)*60);return [p[0],two(H)+':'+two(M)]});
+}
+function vSalat(){
+  var L=S.loc||{la:-6.2088,lo:106.8456,n:'Jakarta'},t=salat(L.la,L.lo,new Date()),n=new Date(),nm=n.getHours()*60+n.getMinutes(),nx=-1;
+  t.forEach(function(p,i){if(nx<0&&p[0]!=='Terbit'&&mins(p[1])>nm)nx=i});
+  var h='<div class="card"><h2>Waktu salat</h2><p class="mu"><span>Perkiraan untuk</span> '+esc(L.n)+' · <span>metode Kemenag RI</span></p>';
+  t.forEach(function(p,i){h+='<div class="it"'+(i===nx?' style="font-weight:700"':'')+'><span style="flex:1"><span>'+p[0]+'</span></span><b>'+p[1]+'</b></div>'});
+  h+='<div><select id="sct" aria-label="Kota">'+CITIES.map(function(c,i){return '<option value="'+i+'">'+c[0]+'</option>'}).join('')+'</select><div class="opts"><button class="g" data-a="sgc">Pakai kota ini</button><button class="g" data-a="sgeo">Pakai lokasiku</button></div></div>';
+  h+=itemT(S.pr,'prt','','Ingatkan waktu salat')+'<p class="mu" style="margin-top:8px">Selisih beberapa menit bisa terjadi. Cocokkan dengan jadwal masjid terdekat.</p>'+(smsg?'<div class="tip">'+esc(smsg)+'</div>':'')+'</div>';
+  smsg='';return h;
+}
+function vOnb(){
+  var P=[['🌱','Selamat datang di Teman Bertumbuh','Aplikasi ini menemanimu mengatur hari dengan pelan dan tanpa menghakimi.'],['🤍','Tanpa streak, tanpa rasa bersalah','Hari yang terlewat tidak menghapus apa pun. Kamu tinggal lanjut dari hari ini.'],['🌿','Mulai dari yang kecil','Tulis mood-mu, pilih satu hal kecil, atau tekan Mode hari berat saat hari terasa berat.']],p=P[obi];
+  return '<div class="hero" style="text-align:center">'+(obi===0?LOGO:'<div style="font-size:48px">'+p[0]+'</div>')+'<h1>'+p[1]+'</h1><p>'+p[2]+'</p></div><div class="card"><div class="opts"><button data-a="obn" style="width:100%;min-height:52px;font-size:18px">'+(obi<2?'Lanjut':'Mulai')+'</button></div>'+(obi<2?'<div class="row"><button class="x" data-a="obs">Lewati</button></div>':'')+'<p class="mu" style="text-align:center">'+(obi+1)+' / 3</p></div>';
+}
+function vRutin(d){
+  var w=String(new Date().getDay()),l=S.rt.filter(function(r){return r.w==='all'||r.w===w});
+  if(!l.length)return '';
+  return '<div class="card"><h2>Rutin hari ini</h2>'+l.map(function(r){return item(d.rd[r.id],'rtd',r.id,r.t,0)}).join('')+'</div>';
+}
+function liteCard(d){
+  return '<div class="card"><h2>Hari berat? Cukup satu hal kecil.</h2><p class="mu">Hari ini tidak perlu mengerjakan semuanya. Pilih satu hal kecil saja. Sisanya boleh menunggu.</p>'+(d.one?item(d.one.d,'hbd','',d.one.t,'hbx')+(d.one.d?'<div class="tip">Itu sudah cukup untuk hari ini. Terima kasih sudah hadir.</div>':''):add('Satu hal kecil, misal: minum air','hbi','hba'))+'<div class="row"><button class="g" data-a="hbt" style="width:100%">Kembali ke tampilan lengkap</button></div></div>';
+}
+function vHari(){
+  var d=day(),h=vHari1(),i0=h.indexOf('<div class="hero">'),i1=i0<0?-1:h.indexOf('<div class="card">',i0);
+  if(i0<0||i1<0)return h;
+  var pre=h.slice(0,i0),hero=h.slice(i0,i1);
+  if(d.lite)return pre+hero+liteCard(d);
+  return pre+hero+'<div class="row" style="margin:8px 0"><button class="g" data-a="hbt" style="width:100%">Hari ini berat? Pakai mode hari berat</button></div>'+vRutin(d)+h.slice(i1);
+}
+function vTinjau(){
+  var ks=[],i;for(i=6;i>=0;i--){var t=new Date();t.setDate(t.getDate()-i);ks.push(t.getFullYear()+'-'+two(t.getMonth()+1)+'-'+two(t.getDate()))}
+  var hd={},c={tg:0,ib:0,md:0,tl:0,ow:0,sy:0,on:0,rd:0,pc:0,oc:0},lk=isLocked();
+  ks.forEach(function(k){var d=S.days[k];if(!d)return;if(active(d))hd[k]=1;d.top.forEach(function(x){if(x.d)c.tg++});c.ib+=Object.keys(d.ib||{}).filter(function(z){return d.ib[z]}).length;c.oc+=Object.keys(d.oc||{}).filter(function(z){return d.oc[z]}).length;c.pc+=Object.keys(d.pc||{}).filter(function(z){return d.pc[z]}).length;c.rd+=Object.keys(d.rd||{}).filter(function(z){return d.rd[z]}).length;if(d.one&&d.one.d)c.on++});
+  [['md',S.log],['tl',S.tl],['ow',S.ow],['sy',S.sy],['bk',S.bk],['id',S.ideas]].forEach(function(p){p[1].forEach(function(x){var k=dkey(x);if(ks.indexOf(k)>-1){hd[k]=1;if(c[p[0]]!==undefined)c[p[0]]++}})});
+  var n=Object.keys(hd).length,h='<div class="card"><h2>Tinjauan minggu ini</h2><p><span>Kamu hadir</span> <b>'+n+'</b> <span>dari 7 hari terakhir.</span></p>';
+  [['tg','Tugas kecil selesai'],['on','Satu hal kecil di hari berat selesai'],['rd','Rutin selesai'],['pc','Perawatan selesai'],['oc','Olahraga terjadwal selesai'],['ib','Amalan dicentang'],['tl','Catatan tilawah'],['ow','Catatan olahraga'],['sy','Hal yang disyukuri'],['md','Catatan mood']].forEach(function(p){if(p[0]==='md'&&lk)return;if(c[p[0]])h+='<div class="it"><span style="flex:1"><span>'+p[1]+'</span></span><b>'+c[p[0]]+'</b></div>'});
+  h+=n?'<div class="tip">Setiap langkah kecil itu berarti. Minggu depan, cukup mulai dari satu hal kecil.</div>':'<div class="tip">Minggu ini belum ada catatan. Tidak apa-apa, mulai lagi hari ini cukup dengan satu hal kecil.</div>';
+  return h+'</div>';
+}
+function vRutinSet(){
+  var h='<div class="card"><h2>Tugas berulang</h2><p class="mu">Tugas yang muncul otomatis di halaman Hari Ini pada hari yang kamu pilih.</p>';
+  if(!S.rt.length)h+='<p class="mu">Belum ada tugas berulang.</p>';
+  S.rt.forEach(function(r){h+='<div class="it"><span style="flex:1">'+esc(r.t)+'<br><span class="mu">'+(r.w==='all'?'<span>Setiap hari</span>':'<span>Setiap</span> <span>'+HARI[+r.w]+'</span>')+'</span></span><button class="x" data-a="rtx" data-i="'+r.id+'" aria-label="Hapus">✕</button></div>'});
+  h+='<div><input type="text" id="rtn" placeholder="Nama tugas, misal: Cuci baju" maxlength="60"><select id="rtw" aria-label="Hari"><option value="all">Setiap hari</option>'+HARI.map(function(n,i){return '<option value="'+i+'">'+n+'</option>'}).join('')+'</select><div class="row"><button data-a="rta" style="width:100%">Tambah tugas berulang</button></div></div></div>';
+  return h;
+}
+Object.assign(D,{"Hari ini berat? Pakai mode hari berat": ["Heavy day? Use heavy-day mode", "يوم ثقيل؟ استخدم وضع اليوم الثقيل"], "Hari berat? Cukup satu hal kecil.": ["Heavy day? Just one small thing.", "يوم ثقيل؟ يكفي شيء صغير واحد."], "Hari ini tidak perlu mengerjakan semuanya. Pilih satu hal kecil saja. Sisanya boleh menunggu.": ["You do not have to do everything today. Pick just one small thing. The rest can wait.", "لا يلزمك إنجاز كل شيء اليوم. اختر شيئًا صغيرًا واحدًا فقط. والباقي يمكنه الانتظار."], "Satu hal kecil, misal: minum air": ["One small thing, e.g. drink water", "شيء صغير واحد، مثل: شرب الماء"], "Itu sudah cukup untuk hari ini. Terima kasih sudah hadir.": ["That is enough for today. Thank you for showing up.", "هذا يكفي لهذا اليوم. شكرًا لحضورك."], "Kembali ke tampilan lengkap": ["Back to the full view", "العودة إلى العرض الكامل"], "Rutin hari ini": ["Today's routines", "روتين اليوم"], "Tugas berulang": ["Repeating tasks", "المهام المتكررة"], "Tugas yang muncul otomatis di halaman Hari Ini pada hari yang kamu pilih.": ["Tasks that appear automatically on the Today page on the days you choose.", "مهام تظهر تلقائيًا في صفحة اليوم في الأيام التي تختارها."], "Belum ada tugas berulang.": ["No repeating tasks yet.", "لا توجد مهام متكررة بعد."], "Nama tugas, misal: Cuci baju": ["Task name, e.g. Do laundry", "اسم المهمة، مثل: غسل الملابس"], "Setiap hari": ["Every day", "كل يوم"], "Setiap": ["Every", "كل"], "Tambah tugas berulang": ["Add repeating task", "إضافة مهمة متكررة"], "Tinjauan minggu ini": ["This week's review", "مراجعة هذا الأسبوع"], "Kamu hadir": ["You showed up", "حضرت"], "dari 7 hari terakhir.": ["of the last 7 days.", "من آخر 7 أيام."], "Tugas kecil selesai": ["Small tasks done", "مهام صغيرة أُنجزت"], "Satu hal kecil di hari berat selesai": ["Heavy-day small things done", "أشياء صغيرة أُنجزت في الأيام الثقيلة"], "Rutin selesai": ["Routines done", "روتين أُنجز"], "Amalan dicentang": ["Practices checked", "أعمال تم تحديدها"], "Catatan tilawah": ["Tilawah notes", "سجلات التلاوة"], "Catatan olahraga": ["Exercise notes", "سجلات الرياضة"], "Hal yang disyukuri": ["Things I am grateful for", "أشياء أشكر الله عليها"], "Catatan mood": ["Mood notes", "سجلات المزاج"], "Setiap langkah kecil itu berarti. Minggu depan, cukup mulai dari satu hal kecil.": ["Every small step counts. Next week, just start with one small thing.", "كل خطوة صغيرة لها قيمتها. في الأسبوع القادم ابدأ بشيء صغير واحد."], "Minggu ini belum ada catatan. Tidak apa-apa, mulai lagi hari ini cukup dengan satu hal kecil.": ["No notes this week yet. That is okay, start again today with just one small thing.", "لا توجد سجلات هذا الأسبوع. لا بأس، ابدأ اليوم بشيء صغير واحد."], "Waktu salat": ["Prayer times", "مواقيت الصلاة"], "Perkiraan untuk": ["Estimated for", "تقدير لمدينة"], "metode Kemenag RI": ["Indonesian Ministry of Religious Affairs method", "طريقة وزارة الشؤون الدينية الإندونيسية"], "Subuh": ["Fajr", "الفجر"], "Terbit": ["Sunrise", "الشروق"], "Dzuhur": ["Dhuhr", "الظهر"], "Asar": ["Asr", "العصر"], "Magrib": ["Maghrib", "المغرب"], "Isya": ["Isha", "العشاء"], "Salat Subuh": ["Fajr prayer", "صلاة الفجر"], "Salat Dzuhur": ["Dhuhr prayer", "صلاة الظهر"], "Salat Asar": ["Asr prayer", "صلاة العصر"], "Salat Magrib": ["Maghrib prayer", "صلاة المغرب"], "Salat Isya": ["Isha prayer", "صلاة العشاء"], "Pakai kota ini": ["Use this city", "استخدم هذه المدينة"], "Pakai lokasiku": ["Use my location", "استخدم موقعي"], "Lokasiku": ["My location", "موقعي"], "Ingatkan waktu salat": ["Remind me at prayer times", "ذكّرني بأوقات الصلاة"], "Selisih beberapa menit bisa terjadi. Cocokkan dengan jadwal masjid terdekat.": ["A difference of a few minutes may occur. Check against your nearest mosque's schedule.", "قد يوجد فرق بضع دقائق. قارن بجدول أقرب مسجد."], "Lokasi tidak bisa dibaca. Pilih kota di bawah.": ["Location could not be read. Pick a city below.", "تعذّر قراءة الموقع. اختر مدينة أدناه."], "Lanjut": ["Next", "التالي"], "Mulai": ["Start", "ابدأ"], "Lewati": ["Skip", "تخطَّ"], "Selamat datang di Teman Bertumbuh": ["Welcome to Teman Bertumbuh", "مرحبًا بك في تمان بيرتومبوه"], "Aplikasi ini menemanimu mengatur hari dengan pelan dan tanpa menghakimi.": ["This app keeps you company in organizing your day, gently and without judgment.", "يرافقك هذا التطبيق في تنظيم يومك بهدوء ودون أحكام."], "Tanpa streak, tanpa rasa bersalah": ["No streaks, no guilt", "بلا سلاسل إلزامية وبلا شعور بالذنب"], "Hari yang terlewat tidak menghapus apa pun. Kamu tinggal lanjut dari hari ini.": ["A missed day erases nothing. You simply continue from today.", "اليوم الفائت لا يمحو شيئًا. تكمل فقط من اليوم."], "Mulai dari yang kecil": ["Start small", "ابدأ من الصغير"], "Tulis mood-mu, pilih satu hal kecil, atau tekan Mode hari berat saat hari terasa berat.": ["Write your mood, pick one small thing, or tap heavy-day mode when the day feels heavy.", "اكتب مزاجك، أو اختر شيئًا صغيرًا، أو اضغط وضع اليوم الثقيل عندما يكون اليوم ثقيلًا."], "Rutin": ["Routine", "روتين"], "Satu hal kecil": ["One small thing", "شيء صغير واحد"]});
+Object.assign(D,{"Atau pilih file cadangan:": ["Or choose a backup file:", "أو اختر ملف النسخة الاحتياطية:"], "Pilih file cadangan": ["Choose backup file", "اختر ملف النسخة الاحتياطية"], "File dibaca. Ketuk Pulihkan dari teks.": ["File read. Tap Restore from text.", "تمت قراءة الملف. اضغط الاستعادة من النص."], "File tidak bisa dibaca.": ["The file could not be read.", "تعذّرت قراءة الملف."]});
+/* ===== Tahap 4: QOTD, catatan kajian, perawatan diri ===== */
+var qoff=0,pdd=new Date().getDay();
+var PWC={r:['💇','Rambut'],w:['🧴','Wajah'],b:['🛁','Badan']};
+var PWT=[
+ [[0,1,2,3,4,5,6],'w','Cuci muka sebelum tidur'],
+ [[0,1,2,3,4,5,6],'w','Tabir surya di pagi hari (kalau keluar rumah)'],
+ [[0,1,2,3,4,5,6],'b','Pelembap badan setelah mandi'],
+ [[1],'r','Keramas dan kondisioner'],
+ [[2],'w','Eksfoliasi wajah lembut'],
+ [[3],'r','Masker rambut'],
+ [[4],'b','Rendam dan lembapkan kaki'],
+ [[5],'w','Masker wajah'],
+ [[5],'b','Potong kuku'],
+ [[6],'r','Keramas dan kondisioner'],
+ [[6],'b','Scrub badan'],
+ [[0],'r','Sisir lembut dan oles minyak rambut']
+];
+function vQotd(){
+  var L=S.tl,h='<div class="card"><h2>Ayat hari ini (QOTD)</h2>';
+  if(!L.length)return h+'<p class="mu">Catat tilawahmu dulu. Nanti salah satu ayat dari bacaanmu muncul di sini sebagai pengingat harian.</p></div>';
+  var idx=[];L.forEach(function(x,i){if(x.q)idx.push(i)});
+  var pool=idx.length?idx:L.map(function(x,i){return i}),b=parseInt(key().split('-').join(''),10)||0,i=pool[(b+qoff)%pool.length],x=L[i],sr=SUR[x.s-1];
+  h+='<p class="mu">Diambil dari bacaan tilawahmu. Ketuk Ayat lain untuk ganti.</p><div class="tip"><b>'+esc(sr.n)+'</b> <span>ayat</span> '+(x.f===x.u?x.f:x.f+'-'+x.u)+'</div>';
+  if(x.q)h+='<p style="font-family:ui-serif,Georgia,serif;font-style:italic;line-height:1.7;margin:12px 0">“'+esc(x.q)+'”</p>';
+  h+='<div class="opts"><a href="https://quran.com/'+x.s+':'+x.f+'" target="_blank" rel="noopener"><button class="g" type="button" style="width:100%">Buka ayatnya</button></a><button class="g" data-a="qn">Ayat lain</button></div>';
+  h+='<textarea id="qq" maxlength="500" placeholder="Tulis atau tempel petikan ayat atau artinya yang menyentuhmu" style="min-height:70px">'+esc(x.q||'')+'</textarea><div class="row"><button data-a="qs" data-i="'+i+'" style="width:100%">Simpan petikan</button></div>';
+  h+='<p class="mu" style="margin-top:8px">Teks ayat sengaja tidak ditulis otomatis agar tidak ada kesalahan. Tempel dari sumber yang kamu percaya, misalnya Quran Kemenag.</p></div>';
+  return h;
+}
+function pwApply(){
+  PWT.forEach(function(t){t[0].forEach(function(dn){var a=S.pw[dn]||(S.pw[dn]=[]);if(!a.some(function(x){return x.t===t[2]&&x.c===t[1]}))a.push({id:nid()+dn,t:t[2],c:t[1]})})});
+}
+function pwLabel(x){var c=PWC[x.c]||PWC.b;return c[0]+' '+x.t}
+function vPerawatan(){
+  var d=day(),t=new Date().getDay(),L=S.pw[t]||[],h='<h1>Perawatan diri</h1><p class="mu">Jadwal perawatan rambut, wajah, dan badan dalam seminggu. Mulai dari yang paling mudah.</p><div class="card"><h2>Hari ini ('+HARI[t]+')</h2>';
+  if(!L.length)h+='<p class="mu">Belum ada jadwal untuk hari ini. Pakai contoh jadwal atau atur sendiri di bawah.</p>';
+  L.forEach(function(x){h+=item(d.pc[x.id],'pcd',x.id,pwLabel(x))});
+  h+='<div class="tip">Satu perawatan saja sudah bagus. Tidak perlu semuanya sekaligus.</div></div>';
+  h+='<div class="card"><h2>Ide jadwal seminggu</h2><p class="mu">Contoh yang ringan dan umum. Sesuaikan dengan jenis rambut dan kulitmu.</p>';
+  var dl=PWT.filter(function(x){return x[0].length===7});
+  h+='<p style="margin:10px 0 2px"><b>Setiap hari</b></p>'+dl.map(function(x){return '<div>'+PWC[x[1]][0]+' '+x[2]+'</div>'}).join('');
+  HARI.forEach(function(n,i){var w=PWT.filter(function(x){return x[0].length<7&&x[0].indexOf(i)>-1});if(w.length)h+='<p style="margin:10px 0 2px"><b>'+n+'</b></p>'+w.map(function(x){return '<div>'+PWC[x[1]][0]+' '+x[2]+'</div>'}).join('')});
+  h+='<div class="row"><button data-a="pwt" style="width:100%">Pakai contoh jadwal ini</button></div><p class="mu" style="margin-top:8px">Ini panduan umum, bukan saran medis. Kalau kulit atau rambutmu bermasalah, tanyakan ke dokter.</p></div>';
+  h+='<div class="card"><h2>Atur jadwalmu sendiri</h2><div class="opts">';
+  HARI.forEach(function(n,i){h+='<button class="'+(pdd===i?'on':'')+'" data-a="pd" data-i="'+i+'">'+n.slice(0,3)+'</button>'});
+  h+='</div><p class="mu" style="margin-top:10px"><span>Perawatan hari</span> <span>'+HARI[pdd]+'</span></p>';
+  (S.pw[pdd]||[]).forEach(function(x){h+='<div class="it"><span style="flex:1">'+esc(pwLabel(x))+'</span><button class="x" data-a="dpw" data-i="'+x.id+'" aria-label="Hapus">✕</button></div>'});
+  h+='<div><input type="text" id="pwn" placeholder="Misalnya: masker wajah" maxlength="80"><select id="pwc" aria-label="Kategori"><option value="r">💇 Rambut</option><option value="w">🧴 Wajah</option><option value="b">🛁 Badan</option></select><div class="row"><button data-a="apw" style="width:100%">Tambah</button></div></div></div>';
+  return h;
+}
+Object.assign(D,{"Ayat hari ini (QOTD)": ["Verse of the day (QOTD)", "آية اليوم"], "Catat tilawahmu dulu. Nanti salah satu ayat dari bacaanmu muncul di sini sebagai pengingat harian.": ["Log your recitation first. One verse from what you read will appear here as a daily reminder.", "سجّل تلاوتك أولًا. ستظهر هنا آية مما قرأت كتذكير يومي."], "Diambil dari bacaan tilawahmu. Ketuk Ayat lain untuk ganti.": ["Taken from your recitation. Tap Another verse to change it.", "مأخوذة من تلاوتك. اضغط آية أخرى للتغيير."], "ayat": ["verse", "الآية"], "Buka ayatnya": ["Open the verse", "افتح الآية"], "Ayat lain": ["Another verse", "آية أخرى"], "Tulis atau tempel petikan ayat atau artinya yang menyentuhmu": ["Write or paste the verse or its meaning that touched you", "اكتب أو الصق الآية أو معناها الذي لمسك"], "Simpan petikan": ["Save excerpt", "احفظ المقتطف"], "Teks ayat sengaja tidak ditulis otomatis agar tidak ada kesalahan. Tempel dari sumber yang kamu percaya, misalnya Quran Kemenag.": ["The verse text is intentionally not written automatically to avoid mistakes. Paste it from a source you trust, such as Quran Kemenag.", "لم يُكتب نص الآية تلقائيًا عمدًا لتجنب الأخطاء. الصقه من مصدر موثوق، مثل موقع قرآن كيمنا."], "Catatan materi": ["Lecture notes", "ملاحظات المحاضرة"], "Catatan materi kajian (opsional)": ["Lecture notes (optional)", "ملاحظات المحاضرة (اختياري)"], "Tulis poin penting atau kutipan isi kajian": ["Write key points or quotes from the lecture", "اكتب النقاط المهمة أو اقتباسات من المحاضرة"], "Simpan catatan": ["Save notes", "احفظ الملاحظات"], "Perawatan": ["Care", "العناية"], "Perawatan diri": ["Self-care", "العناية بالنفس"], "Jadwal perawatan rambut, wajah, dan badan dalam seminggu. Mulai dari yang paling mudah.": ["A weekly schedule for hair, face, and body care. Start with the easiest.", "جدول أسبوعي للعناية بالشعر والوجه والجسم. ابدأ بالأسهل."], "Belum ada jadwal untuk hari ini. Pakai contoh jadwal atau atur sendiri di bawah.": ["No schedule for today yet. Use the sample schedule or set your own below.", "لا يوجد جدول لهذا اليوم. استخدم الجدول المقترح أو اضبط جدولك أدناه."], "Satu perawatan saja sudah bagus. Tidak perlu semuanya sekaligus.": ["One care item is already good. You do not need everything at once.", "عنصر عناية واحد يكفي. لا حاجة لفعل كل شيء دفعة واحدة."], "Ide jadwal seminggu": ["Weekly schedule ideas", "أفكار لجدول أسبوعي"], "Contoh yang ringan dan umum. Sesuaikan dengan jenis rambut dan kulitmu.": ["A light, general example. Adjust it to your hair and skin type.", "مثال بسيط وعام. عدّله حسب نوع شعرك وبشرتك."], "Setiap hari": ["Every day", "كل يوم"], "Pakai contoh jadwal ini": ["Use this sample schedule", "استخدم هذا الجدول المقترح"], "Ini panduan umum, bukan saran medis. Kalau kulit atau rambutmu bermasalah, tanyakan ke dokter.": ["This is general guidance, not medical advice. If you have skin or hair problems, ask a doctor.", "هذا إرشاد عام وليس نصيحة طبية. إن كانت لديك مشكلة في البشرة أو الشعر فاسأل الطبيب."], "Atur jadwalmu sendiri": ["Set your own schedule", "اضبط جدولك بنفسك"], "Perawatan hari": ["Care on", "العناية يوم"], "Misalnya: masker wajah": ["For example: face mask", "مثلًا: ماسك للوجه"], "Kategori": ["Category", "الفئة"], "Rambut": ["Hair", "الشعر"], "Wajah": ["Face", "الوجه"], "Badan": ["Body", "الجسم"], "Cuci muka sebelum tidur": ["Wash face before bed", "غسل الوجه قبل النوم"], "Tabir surya di pagi hari (kalau keluar rumah)": ["Sunscreen in the morning (if going out)", "واقي الشمس صباحًا (عند الخروج)"], "Pelembap badan setelah mandi": ["Body moisturizer after bathing", "مرطب الجسم بعد الاستحمام"], "Keramas dan kondisioner": ["Shampoo and conditioner", "غسل الشعر والبلسم"], "Eksfoliasi wajah lembut": ["Gentle face exfoliation", "تقشير لطيف للوجه"], "Masker rambut": ["Hair mask", "ماسك الشعر"], "Rendam dan lembapkan kaki": ["Soak and moisturize feet", "نقع القدمين وترطيبهما"], "Masker wajah": ["Face mask", "ماسك الوجه"], "Potong kuku": ["Trim nails", "قص الأظافر"], "Scrub badan": ["Body scrub", "مقشر للجسم"], "Sisir lembut dan oles minyak rambut": ["Gentle comb and hair oil", "تمشيط لطيف وزيت للشعر"], "Perawatan selesai": ["Care done", "عناية أُنجزت"]});
+/* ===== Tahap 5: jadwal olahraga pekanan ===== */
+var odd=new Date().getDay();
+var WOT=[
+ [1,'Jalan cepat','10 menit'],[1,'Cat-cow','10 kali'],
+ [2,'Squat','2x12'],[2,'Glute bridge','2x12'],[2,'Plank','15 sampai 20 detik'],
+ [3,'Child pose','30 detik'],[3,'Cat-cow','10 kali'],
+ [4,'Push-up dinding','2x10'],[4,'Dead bug','2x8 per sisi'],[4,'Superman','2x8'],
+ [5,'Jalan cepat','10 menit'],[5,'Lunge','2x8 per kaki'],
+ [6,'Squat','2x12'],[6,'Push-up lutut','2x8'],[6,'Plank','15 sampai 20 detik'],
+ [0,'Child pose','30 detik']
+];
+function woText(x){return x[1]+' · '+x[2]}
+(function(){
+  var U=[['per sisi',['per side','لكل جانب']],['per kaki',['per leg','لكل ساق']],['sampai',['to','إلى']],['menit',['min','دقائق']],['detik',['sec','ثانية']],['kali',['reps','مرات']]];
+  WOT.forEach(function(x){var n=D[x[1]]||[x[1],x[1]],e=x[2],a=x[2];U.forEach(function(u){e=e.split(u[0]).join(u[1][0]);a=a.split(u[0]).join(u[1][1])});D[woText(x)]=[n[0]+' · '+e,n[1]+' · '+a]});
+})();
+function woApply(){
+  WOT.forEach(function(x){var a=S.wo[x[0]]||(S.wo[x[0]]=[]),t=woText(x);if(!a.some(function(y){return y.t===t}))a.push({id:nid()+x[0]+a.length,t:t})});
+}
+function vJadwalOr(){
+  var d=day(),t=new Date().getDay(),L=S.wo[t]||[],h='<div class="card"><h2><span>Jadwal olahraga</span> · <span>Hari ini ('+HARI[t]+')</span></h2>';
+  if(!L.length)h+='<p class="mu">Belum ada jadwal untuk hari ini. Pakai ide jadwal atau atur sendiri di bawah.</p>';
+  L.forEach(function(x){h+=item(d.oc[x.id],'joc',x.id,x.t)});
+  h+='<div class="tip">Satu gerakan saja sudah dihitung. Berhenti kapan saja kalau terasa sakit.</div></div>';
+  h+='<div class="card"><h2>Ide jadwal olahraga seminggu</h2><p class="mu">Ringan dan bisa dilakukan di rumah. Cara tiap gerakan ada di Contoh gerakan di bawah.</p>';
+  HARI.forEach(function(n,i){var w=WOT.filter(function(x){return x[0]===i});if(w.length)h+='<p style="margin:10px 0 2px"><b>'+n+'</b></p>'+w.map(function(x){return '<div>'+woText(x)+'</div>'}).join('')});
+  h+='<div class="row"><button data-a="jot" style="width:100%">Pakai ide jadwal ini</button></div><p class="mu" style="margin-top:8px">Panduan umum, bukan saran medis. Kalau sedang hamil, setelah melahirkan, cedera, atau punya kondisi kesehatan, tanyakan dulu ke dokter.</p></div>';
+  h+='<div class="card"><h2>Atur jadwal olahragamu sendiri</h2><div class="opts">';
+  HARI.forEach(function(n,i){h+='<button class="'+(odd===i?'on':'')+'" data-a="jod" data-i="'+i+'">'+n.slice(0,3)+'</button>'});
+  h+='</div><p class="mu" style="margin-top:10px"><span>Olahraga hari</span> <span>'+HARI[odd]+'</span></p>';
+  (S.wo[odd]||[]).forEach(function(x){h+='<div class="it"><span style="flex:1">'+esc(x.t)+'</span><button class="x" data-a="jox" data-i="'+x.id+'" aria-label="Hapus">✕</button></div>'});
+  return h+add('Misalnya: Squat 2x12','jon','joa')+'</div>';
+}
+Object.assign(D,{"Jadwal olahraga hari ini": ["Today's workout schedule", "جدول رياضة اليوم"], "Belum ada jadwal untuk hari ini. Pakai ide jadwal atau atur sendiri di bawah.": ["No schedule for today yet. Use the sample schedule or set your own below.", "لا يوجد جدول لهذا اليوم. استخدم الجدول المقترح أو اضبط جدولك أدناه."], "Satu gerakan saja sudah dihitung. Berhenti kapan saja kalau terasa sakit.": ["A single movement already counts. Stop any time if it hurts.", "حركة واحدة تُحتسب. توقف في أي وقت إن شعرت بألم."], "Ide jadwal olahraga seminggu": ["Weekly workout ideas", "أفكار لجدول رياضي أسبوعي"], "Ringan dan bisa dilakukan di rumah. Cara tiap gerakan ada di Contoh gerakan di bawah.": ["Light and doable at home. How to do each movement is in Movement examples below.", "خفيف ويمكن فعله في المنزل. طريقة كل حركة في أمثلة الحركات أدناه."], "Pakai ide jadwal ini": ["Use this sample schedule", "استخدم هذا الجدول المقترح"], "Panduan umum, bukan saran medis. Kalau sedang hamil, setelah melahirkan, cedera, atau punya kondisi kesehatan, tanyakan dulu ke dokter.": ["General guidance, not medical advice. If you are pregnant, postpartum, injured, or have a health condition, ask a doctor first.", "إرشاد عام وليس نصيحة طبية. إن كنتِ حاملًا أو بعد الولادة أو مصابة أو لديك حالة صحية، فاسألي الطبيب أولًا."], "Atur jadwal olahragamu sendiri": ["Set your own workout schedule", "اضبط جدولك الرياضي بنفسك"], "Olahraga hari": ["Workout on", "الرياضة يوم"], "Misalnya: Squat 2x12": ["For example: Squat 2x12", "مثلًا: سكوات 2x12"], "Olahraga terjadwal selesai": ["Scheduled workouts done", "تمارين مجدولة أُنجزت"], "Jadwal olahraga": ["Workout schedule", "جدول الرياضة"]});
+var oerr=false,opre='';
+var GERAK=[
+['Dada','Push-up dinding','Berdiri menghadap dinding, tangan setinggi dada, tekuk siku lalu dorong kembali. Mulai 2 set x 10 kali, cocok untuk pemula.'],
+['Dada','Push-up lutut','Posisi papan dengan lutut di lantai, turunkan dada ke arah lantai lalu dorong naik. Mulai 2 set x 8 kali.'],
+['Dada','Dumbbell press di lantai','Berbaring, pegang beban ringan (atau botol air), dorong ke atas dari depan dada. Mulai 2 set x 10 kali.'],
+['Kaki','Squat','Berdiri selebar bahu, duduk ke belakang seperti ke kursi dengan punggung lurus, lalu berdiri. Mulai 2 set x 12 kali.'],
+['Kaki','Lunge','Melangkah ke depan, turunkan lutut belakang mendekati lantai, lalu kembali. Mulai 2 set x 8 kali per kaki.'],
+['Kaki','Glute bridge','Berbaring dengan lutut ditekuk, angkat pinggul sambil menekan pantat, tahan 2 detik. Mulai 2 set x 12 kali.'],
+['Perut','Plank','Bertumpu pada lengan bawah dan ujung kaki, badan lurus. Mulai 15 sampai 20 detik.'],
+['Perut','Dead bug','Berbaring, lengan dan lutut mengarah ke atas, turunkan lengan dan kaki yang berlawanan perlahan. Mulai 2 set x 8 kali per sisi.'],
+['Punggung dan postur','Cat-cow','Merangkak, lengkungkan lalu bulatkan punggung bergantian mengikuti napas. 10 kali.'],
+['Punggung dan postur','Superman','Berbaring tengkurap, angkat lengan dan kaki sedikit, tahan 2 detik. Mulai 2 set x 8 kali.'],
+['Peregangan','Child pose','Duduk di atas tumit, rebahkan badan ke depan dengan lengan terulur. Tahan 30 detik.'],
+['Kardio ringan','Jalan cepat','Jalan cepat 10 menit sambil mengayun lengan. Pilihan lain: jumping jack 3 set x 20 detik.']];
+function vOlahraga(){
+  var h='<h1>Olahraga</h1><p class="mu">Mulai dari gerakan kecil. Sesuaikan dengan kondisi tubuhmu dan berhenti kalau terasa sakit.</p>'+vJadwalOr()+'<div class="card"><h2>Catat latihan</h2><input type="text" id="on" placeholder="Judul latihan, misal: Push-up lutut" maxlength="80" value="'+esc(opre)+'"><div class="two"><input type="text" id="od" placeholder="Durasi atau set x ulangan, misal 2x10" maxlength="40"></div><textarea id="oc" placeholder="Catatan (boleh kosong)" style="min-height:60px"></textarea><div class="row"><button data-a="ao" style="width:100%">Simpan latihan</button></div></div>';
+  h+='<div class="card">'+srch(1,'Cari latihan, video, atau gerakan')+'</div>';
+  if(S.ow.length){h+='<div class="card"><h2>Latihanku</h2>';S.ow.slice().reverse().slice(0,150).forEach(function(x,j){var i=S.ow.length-1-j;h+='<div class="it" data-s="'+esc((x.n+' '+(x.d||'')+' '+(x.c||'')).toLowerCase())+'" style="align-items:flex-start"><span style="flex:1"><b>'+esc(x.n)+'</b>'+(x.d?' · '+esc(x.d):'')+(x.c?'<br>'+esc(x.c):'')+'<br><span class="mu">'+x.h+', '+x.w+'</span></span><button class="x" data-a="dow" data-i="'+i+'" aria-label="Hapus">✕</button></div>'});h+='</div>'}
+  h+='<div class="card"><h2>Video latihan</h2><p class="mu">Simpan tautan YouTube latihan, ketuk untuk membukanya langsung di YouTube.</p>';
+  S.ol.forEach(function(x,i){h+='<div class="it" data-s="'+esc((x.t+' '+x.u).toLowerCase())+'"><a href="'+esc(x.u)+'" target="_blank" rel="noopener" style="flex:1">▶ '+esc(x.t)+'</a><button class="x" data-a="dol" data-i="'+i+'" aria-label="Hapus">✕</button></div>'});
+  h+='<div class="two"><input type="text" id="ot" placeholder="Judul latihan" maxlength="100"></div><div class="row"><input type="text" id="ou" placeholder="Tempel tautan YouTube" maxlength="300"><button data-a="aol">Simpan</button></div>';
+  if(oerr)h+='<div class="tip">Tautan harus diawali https://. Salin dari YouTube lalu tempel di sini.</div>';
+  h+='</div><div class="card"><h2>Contoh gerakan</h2><p class="mu">Ketuk gerakan untuk melihat caranya. Animasi garis sederhana ini hanya gambaran gerak, untuk teknik yang tepat lihat video latihan.</p>';
+  var gp='';GERAK.forEach(function(x,i){if(x[0]!==gp){gp=x[0];h+='<p data-hd="1" style="margin:12px 0 2px"><b>'+gp+'</b></p>'}h+='<details data-s="'+esc((x[0]+' '+x[1]+' '+x[2]+' '+(D[x[1]]||[]).join(' ')+' '+(D[x[0]]||[]).join(' ')).toLowerCase())+'"><summary>'+x[1]+'</summary>'+fig(i)+'<p>'+x[2]+'</p><button class="g" data-a="og" data-i="'+i+'">Pakai untuk catatan</button></details>'});
+  return h+'</div>';
+}
+var TABS=[['hari','🌿','Hari Ini'],['ide','💡','Ide'],['buku','📖','Buku'],['resep','🍳','Resep'],['ibadah','🤲','Ibadah'],['doa','📿','Doa'],['rumah','🏠','Rumah'],['perawatan','🧴','Perawatan'],['olahraga','🏃','Olahraga'],['uang','💰','Uang'],['riwayat','📅','Riwayat'],['setelan','⚙️','Setelan']];
+function welcomeOn(){return !S.lgd||!S.obd}
+function vWelcome(){return S.lgd?vOnb():vWelcome0()}
+function vWelcome0(){return '<div class="hero" style="text-align:center">'+LOGO+'<h1>Teman Bertumbuh</h1><p>Pilih bahasa · Choose language · اختر اللغة</p></div><div class="card"><div class="opts">'+[['id','Indonesia'],['en','English'],['ar','العربية']].map(function(x){return '<button data-a="wl" data-i="'+x[0]+'" style="width:100%;min-height:52px;font-size:18px">'+x[1]+'</button>'}).join('')+'</div></div>'}
+
+function bkDays(){if(!S.lb)return 999;var p=String(S.lb).slice(0,10).split('-');if(p.length<3)return 999;var t=new Date(+p[0],+p[1]-1,+p[2]);return Math.floor((new Date()-t)/864e5)}
+function topNote(){var h='';
+  if(svFail)h+='<div class="card" style="border-left:4px solid #c0392b"><h2>Penyimpanan penuh</h2><p class="mu">Catatan terbaru belum tersimpan karena memori HP atau browser penuh. Kosongkan sedikit ruang di HP, lalu simpan file cadangan sekarang supaya datamu aman.</p><div class="opts"><button class="g" data-a="bf">Simpan file cadangan</button></div><div id="bmsg" class="mu" style="margin-top:8px">'+esc(bmsg||'')+'</div></div>';
+  else if(S.tab==='hari'&&muncul()>=3&&bkDays()>=14&&(S.bkz||'')<key())h+='<div class="card"><h2>Waktunya cadangan</h2><p class="mu">Datamu hanya ada di HP ini. Simpan file cadangan dua minggu sekali supaya aman kalau HP diganti atau hilang.</p><div class="opts"><button class="g" data-a="bf">Simpan file cadangan</button><button class="g" data-a="bkz">Nanti saja</button></div><div id="bmsg" class="mu" style="margin-top:8px">'+esc(bmsg||'')+'</div></div>';
+  return h}
+function render(){
+  $('#app').innerHTML=(welcomeOn()?'':topNote())+(welcomeOn()?vWelcome:{hari:vHari,ide:vIde,buku:vBuku,resep:vResep,ibadah:vIbadah,doa:vDoa,rumah:vRumah,olahraga:vOlahraga,uang:vUang,riwayat:vRiwayat,setelan:vSetelan,perawatan:vPerawatan}[S.tab])();applyTema();if(welcomeOn())$('#nav').innerHTML='';else
+  $('#nav').innerHTML=TABS.map(function(t){return '<button class="'+(S.tab===t[0]?'on':'')+'" data-a="tab" data-i="'+t[0]+'"><div>'+t[1]+'</div>'+t[2]+'</button>'}).join('');trAll();try{showBar()}catch(e){}
+}
+function tick(){left--;var e=$('#tm');if(left<=0){clearInterval(timer);timer=null;if(e)e.textContent=tt('Selesai!');return}if(e)e.textContent=fmt(left)}
+function val(id){var e=$(id);return e?e.value.trim():''}
+function nid(){return Date.now()+Math.floor(Math.random()*1000)}
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-a]');if(!b)return;
+  var a=b.dataset.a,i=b.dataset.i,d=day(),v,cf0=abconf;abconf=0;yerr=false;oerr=false;
+  if(a==='tab'){S.tab=i;psm='';abmsg='';rmsg='';pmsg=''}
+  else if(a==='mood'){tm=tm==+i?0:+i}
+  else if(a==='en'){te=te==+i?0:+i}
+  else if(a==='lg'){if(!tm&&!te&&!nt.trim())return;S.log.push({k:key(),w:now(),m:tm,e:te,t:nt.trim()});tm=0;te=0;nt=''}
+  else if(a==='dl'){S.log.splice(+i,1)}
+  else if(a==='at'){v=val('#ti');if(!v)return;d.top.push({t:v,d:0})}
+  else if(a==='tt'){d.top[+i].d=d.top[+i].d?0:1}
+  else if(a==='dt'){d.top.splice(+i,1)}
+  else if(a==='ai'){v=val('#ii');if(!v)return;var t=new Date();S.ideas.push({k:key(),t:v,w:t.getDate()+'/'+(t.getMonth()+1)+' pukul '+now()})}
+  else if(a==='di'){S.ideas.splice(+i,1)}
+  else if(a==='ar'){v=val('#rn');if(!v)return;S.rc.unshift({n:v,b:val('#rb'),c:val('#rc')})}
+  else if(a==='dr'){S.rc.splice(+i,1)}
+  else if(a==='ib'){d.ib[i]=d.ib[i]?0:1}
+  else if(a==='aib'){v=val('#ni');if(!v)return;S.ib.push({id:nid(),t:v})}
+  else if(a==='dib'){S.ib=S.ib.filter(function(x){return String(x.id)!==i})}
+  else if(a==='pg'){d.pg=Math.max(0,d.pg+(+i))}
+  else if(a==='tl'){var sr=SUR[ts-1],f=parseInt(val('#af'),10),u=parseInt(val('#at2'),10);if(!f)f=1;if(!u)u=f;if(u<f){var z=f;f=u;u=z}f=Math.min(f,sr.a);u=Math.min(u,sr.a);var t2=new Date();S.tl.push({k:key(),s:ts,f:f,u:u,h:HARI[t2.getDay()],w:t2.getDate()+'/'+(t2.getMonth()+1)+' pukul '+now()})}
+  else if(a==='dtl'){S.tl.splice(+i,1)}
+  else if(a==='asy'){v=val('#si');if(!v)return;S.sy.push({k:key(),t:v,h:HARI[new Date().getDay()],w:dstr()})}
+  else if(a==='dsy'){S.sy.splice(+i,1)}
+  else if(a==='fj'){fj=i}
+  else if(a==='af'){var am=parseInt(val('#fa').replace(/\D/g,''),10);if(!am)return;S.fn.push({k:key(),j:fj,c:$('#fc').value,a:am,m:val('#fm'),h:HARI[new Date().getDay()],w:dstr()})}
+  else if(a==='dfn'){S.fn.splice(+i,1)}
+  else if(a==='ak'){v=val('#kn');if(!v)return;if(S.kc[fj].indexOf(v)<0&&v.toLowerCase()!=='lainnya')S.kc[fj].push(v)}
+  else if(a==='dk'){S.kc[fj].splice(+i,1)}
+  else if(a==='ad'){v=val('#dt');if(!v)return;S.dy.push({n:val('#dn')||'Doa tanpa judul',t:v})}
+  else if(a==='dd'){S.dy.splice(+i,1)}
+  else if(a==='th'){S.th=i}
+  else if(a==='qn'){qi++}
+  else if(a==='ab'){v=val('#bj');if(!v)return;S.bk.push({k:key(),b:v,p:val('#bh'),n:val('#bn'),h:HARI[new Date().getDay()],w:dstr()+' pukul '+now()})}
+  else if(a==='dbk'){S.bk.splice(+i,1)}
+  else if(a==='og'){opre=GERAK[+i][1];window.scrollTo(0,0)}
+  else if(a==='ao'){v=val('#on');if(!v)return;S.ow.push({k:key(),h:HARI[new Date().getDay()],w:dstr()+' pukul '+now(),n:v,d:val('#od'),c:val('#oc')});opre=''}
+  else if(a==='dow'){S.ow.splice(+i,1)}
+  else if(a==='aol'){v=val('#ou');var ot2=val('#ot');oerr=!/^https?:\/\//i.test(v);if(!oerr)S.ol.push({t:ot2||v,u:v})}
+  else if(a==='dol'){S.ol.splice(+i,1)}
+  else if(a==='sl'){S.lg=i;S.lgd=1}
+  else if(a==='wl'){S.lg=i;S.lgd=1}
+  else if(a==='pu'){var pv=val('#pu');if(Date.now()<pwait){pmsg='Terlalu banyak percobaan. Coba lagi sebentar.'}else if(S.pin&&pinH(pv)===S.pin.h){unl=true;pmsg='';pfail=0;precov=false}else{pfail++;pmsg='PIN salah.';if(pfail>=5){pwait=Date.now()+30000;pfail=0;pmsg='Terlalu banyak percobaan. Coba lagi 30 detik lagi.'}}}
+  else if(a==='plf'){precov=true;pmsg=''}
+  else if(a==='prs'){var rw=val('#pr').toLowerCase();if(S.pin&&sha256(S.pin.s+':r:'+rw)===S.pin.rh){S.pin=null;unl=true;precov=false;pmsg='PIN dihapus. Atur PIN baru di Setelan.'}else{pmsg='Kata pemulihan tidak cocok.'}}
+  else if(a==='pset'){var p1=val('#np1'),p2=val('#np2'),w1=val('#nrw').toLowerCase();if(!/^\d{4,6}$/.test(p1)){psm='PIN harus 4 sampai 6 angka.'}else if(p1!==p2){psm='Kedua PIN harus sama.'}else if(w1.length<3){psm='Isi kata pemulihan, minimal 3 huruf.'}else{var sl=rnd();S.pin={s:sl,h:sha256(sl+':'+p1),rh:sha256(sl+':r:'+w1)};unl=true;psm='PIN berhasil diaktifkan.'}}
+  else if(a==='pchg'){var q1=val('#cp1'),q2=val('#cp2');if(S.pin&&unl){if(!/^\d{4,6}$/.test(q1)){psm='PIN harus 4 sampai 6 angka.'}else if(q1!==q2){psm='Kedua PIN harus sama.'}else{S.pin.h=pinH(q1);psm='PIN berhasil diganti.'}}}
+  else if(a==='poff'){if(S.pin&&unl){S.pin=null;psm='PIN dimatikan.'}}
+  else if(a==='plk'){unl=false;psm=''}
+  else if(a==='rmt'){S.rm.forEach(function(r){if(String(r.id)===i){r.on=r.on?0:1;delete S.rf[r.id]}});rsg='';setTimeout(chk,0)}
+  else if(a==='rmx'){S.rm=S.rm.filter(function(r){return String(r.id)!==i});rsg='';setTimeout(chk,0)}
+  else if(a==='rma'){var rl=val('#rn1'),rt=($('#rn2')||{}).value;if(!rl||!/^\d\d:\d\d$/.test(rt||''))return;S.rm.push({id:nid(),t:rl,h:rt,on:1});rsg='';setTimeout(chk,0)}
+  else if(a==='rnp'){try{if(typeof Notification==='undefined'){rmsg='Notifikasi tidak diizinkan atau tidak tersedia di sini.'}else{var prm=Notification.requestPermission(function(){});if(prm&&prm.then){prm.then(function(p){rmsg=p==='granted'?'Notifikasi diizinkan.':'Notifikasi tidak diizinkan atau tidak tersedia di sini.';if(S.tab==='setelan')render()})}}}catch(e){rmsg='Notifikasi tidak diizinkan atau tidak tersedia di sini.'}}
+  else if(a==='rok'){S.rf[i]=key();save();chk();return}
+  else if(a==='rsn'){rsnz[i]=Date.now()+600000;chk();return}
+  else if(a==='abt'){S.ab=S.ab?0:1}
+  else if(a==='abnow'){abmsg='';if(!bkDb){abmsg='Cadangan otomatis belum tersedia di tampilan ini. Pakai cadangan manual di tab Riwayat.'}else{doBk(true);return}}
+  else if(a==='abrst'){if(!bkDb){abmsg='Cadangan otomatis belum tersedia di tampilan ini. Pakai cadangan manual di tab Riwayat.'}else if(!cf0){abconf=1;abmsg='Ketuk sekali lagi untuk mengganti data sekarang dengan cadangan otomatis.'}else{restoreAuto();return}}
+  else if(a==='abofr'){try{applyBackup(JSON.parse(bkOffer));bkSent=bkOffer}catch(e){}bkOffer=null;bkHold=false}
+  else if(a==='abnew'){bkOffer=null;bkHold=false}
+  else if(a==='dzc'){var n1=+b.dataset.n,c1=d.dz[i]||0;if(c1<n1){c1++;d.dz[i]=c1}b.querySelector('.c').textContent=c1;b.className='dzc'+(c1>=n1?' g':'');try{navigator.vibrate&&navigator.vibrate(c1>=n1?[60,50,60]:20)}catch(e){}save();return}
+  else if(a==='dzr'){d.dz[i]=0;var bb2=b.parentNode.querySelector('.dzc');if(bb2){bb2.querySelector('.c').textContent=0;bb2.className='dzc'}save();return}
+  else if(a==='shd'){S.sh[+i].d=S.sh[+i].d?0:1}
+  else if(a==='shx'){S.sh.splice(+i,1)}
+  else if(a==='sha'){v=val('#shi');if(!v)return;S.sh.push({t:v,d:0})}
+  else if(a==='shc'){S.sh=S.sh.filter(function(x){return !x.d})}
+  else if(a==='rsh'){var rcp=S.rc[+i];if(rcp){var ex={};S.sh.forEach(function(x){ex[x.t.toLowerCase()]=1});var nw=0;ingList(rcp.b).forEach(function(t){var lk=t.toLowerCase();if(!ex[lk]){ex[lk]=1;S.sh.push({t:t,d:0});nw++}});shn=nw;window.scrollTo(0,0)}}
+  else if(a==='bgs'){var bc=$('#bgc').value,ba=amt('#bga');if(!ba)return;S.bg[bc]=ba}
+  else if(a==='bgx'){delete S.bg[i]}
+  else if(a==='svb'){var sn=val('#svn'),st=amt('#svt');if(!sn||!st)return;S.sv.push({id:nid(),n:sn,g:st,s:0,k:key()})}
+  else if(a==='sva'){var sm=amt('#sa'+i);if(!sm)return;S.sv[+i].s+=sm}
+  else if(a==='svx'){S.sv.splice(+i,1)}
+  else if(a==='hbt'){d.lite=d.lite?0:1}
+  else if(a==='hba'){v=val('#hbi');if(!v)return;d.one={t:v,d:0}}
+  else if(a==='hbd'){if(d.one)d.one.d=d.one.d?0:1}
+  else if(a==='hbx'){delete d.one}
+  else if(a==='rtd'){d.rd[i]=d.rd[i]?0:1}
+  else if(a==='rta'){var rn=val('#rtn'),rw2=$('#rtw').value;if(!rn)return;S.rt.push({id:nid(),t:rn,w:rw2})}
+  else if(a==='rtx'){S.rt=S.rt.filter(function(r){return String(r.id)!==i})}
+  else if(a==='obn'){obi++;if(obi>2){S.obd=1;obi=0}}
+  else if(a==='obs'){S.obd=1;obi=0}
+  else if(a==='sgc'){var ct=CITIES[+$('#sct').value];S.loc={la:ct[1],lo:ct[2],n:ct[0]};rsg=''}
+  else if(a==='sgeo'){try{navigator.geolocation.getCurrentPosition(function(p){S.loc={la:p.coords.latitude,lo:p.coords.longitude,n:'Lokasiku'};rsg='';save();render()},function(){smsg='Lokasi tidak bisa dibaca. Pilih kota di bawah.';render()},{timeout:10000})}catch(e){smsg='Lokasi tidak bisa dibaca. Pilih kota di bawah.';render()}return}
+  else if(a==='prt'){S.pr=S.pr?0:1;rsg='';setTimeout(chk,0)}
+  else if(a==='qs'){var qt=S.tl[+i];if(qt){qt.q=val('#qq').slice(0,500);if(!qt.q)delete qt.q}}
+  else if(a==='qn'){qoff++}
+  else if(a==='ykn'){var yy=S.yt[+i];if(yy){yy.n=val('#yk'+i).slice(0,1500);if(!yy.n)delete yy.n}}
+  else if(a==='pd'){pdd=+i}
+  else if(a==='pcd'){d.pc[i]=d.pc[i]?0:1}
+  else if(a==='apw'){var pn=val('#pwn'),pc=$('#pwc').value;if(!pn)return;(S.pw[pdd]=S.pw[pdd]||[]).push({id:nid(),t:pn,c:pc})}
+  else if(a==='dpw'){S.pw[pdd]=(S.pw[pdd]||[]).filter(function(x){return String(x.id)!==i})}
+  else if(a==='pwt'){pwApply()}
+  else if(a==='jod'){odd=+i}
+  else if(a==='joc'){d.oc[i]=d.oc[i]?0:1}
+  else if(a==='joa'){v=val('#jon');if(!v)return;(S.wo[odd]=S.wo[odd]||[]).push({id:nid(),t:v})}
+  else if(a==='jox'){S.wo[odd]=(S.wo[odd]||[]).filter(function(x){return String(x.id)!==i})}
+  else if(a==='jot'){woApply()}
+  else if(a==='bkz'){var z=new Date();z.setDate(z.getDate()+3);S.bkz=z.getFullYear()+'-'+two(z.getMonth()+1)+'-'+two(z.getDate())}
+  else if(a==='bf'){backupFile();return}
+  else if(a==='bs'){var raw=JSON.stringify(S),okc=function(){S.lb=key()+' '+now();save();setMsg('Teks cadangan tersalin. Tempel dan simpan di catatan HP atau kirim ke dirimu sendiri.')},no=function(){setMsg('Tidak bisa menyalin otomatis. Teks ditaruh di kolom bawah, salin dari sana.');var tx=$('#br');if(tx){tx.value=raw;tx.select()}};try{navigator.clipboard.writeText(raw).then(okc,no)}catch(e){no()}return}
+  else if(a==='bp'){var cf=bconf;bconf=0;var tx2=val('#br');if(!tx2){setMsg('Tempel teks cadangan dulu di kolom di atas.');return}if(!cf){bconf=1;setMsg('Ketuk Pulihkan sekali lagi untuk mengganti data sekarang dengan isi cadangan.');return}try{var ob=JSON.parse(tx2);if(!ob||typeof ob!=='object'||!ob.days)throw 0;S=Object.assign(S,ob);S.tab='riwayat';bmsg='Data berhasil dipulihkan.'}catch(e){setMsg('Teks cadangan tidak valid.');return}}
+  else if(a==='ay'){v=val('#yu');var yn=val('#yn');yerr=!/^https?:\/\//i.test(v);if(!yerr)S.yt.push({t:yn||v,u:v,n:val('#yc')})}
+  else if(a==='dyt'){S.yt.splice(+i,1)}
+  else if(a==='rh'){d.rh[i]=d.rh[i]?0:1}
+  else if(a==='sd'){sd=+i}
+  else if(a==='asc'){v=val('#ns');if(!v)return;(S.sc[sd]=S.sc[sd]||[]).push({id:nid(),t:v})}
+  else if(a==='dsc'){S.sc[sd]=(S.sc[sd]||[]).filter(function(x){return String(x.id)!==i})}
+  else if(a==='tmr'){if(timer)clearInterval(timer);left=+i*60;timer=setInterval(tick,1000);var e=$('#tm');if(e)e.textContent=fmt(left);return}
+  else if(a==='tms'){if(timer)clearInterval(timer);timer=null;var e2=$('#tm');if(e2)e2.textContent='--:--';return}
+  save();render();
+});
+document.addEventListener('keydown',function(ev){
+  if(ev.key!=='Enter'||ev.target.tagName!=='INPUT'||(ev.target.type!=='text'&&ev.target.type!=='password'))return;
+  var bt=ev.target.parentNode.querySelector('button');if(bt)bt.click();
+});
+document.addEventListener('input',function(ev){
+  if(ev.target.id==='win'){day().win=ev.target.value;save()}
+  if(ev.target.id==='mn'){nt=ev.target.value}
+  if(ev.target.classList&&ev.target.classList.contains('srch')){var q=ev.target.value.trim().toLowerCase(),c=ev.target.dataset.all?document.getElementById('app'):ev.target.closest('.card'),n=0;if(c){c.querySelectorAll('[data-s]').forEach(function(e){var ok=!q||e.dataset.s.indexOf(q)>-1;e.style.display=ok?'':'none';if(ok)n++});c.querySelectorAll('[data-hd]').forEach(function(e){e.style.display=q?'none':''});var nf=c.querySelector('.nf');if(nf)nf.style.display=(q&&!n)?'':'none';document.querySelectorAll('.card[data-grp]').forEach(function(g){g.style.display=(q&&!g.querySelector('[data-s]:not([style*="none"])'))?'none':''})}}
+  if(ev.target.id==='ts'){ts=+ev.target.value}
+});
+document.addEventListener('change',function(ev){var e=ev.target;if(e&&e.dataset&&e.dataset.rt&&/^\d\d:\d\d$/.test(e.value)){S.rm.forEach(function(r){if(String(r.id)===e.dataset.rt){r.h=e.value;delete S.rf[r.id]}});save();rsg='';chk()}});
+document.addEventListener('change',function(ev){var e=ev.target;if(e&&e.id==='bfl'&&e.files&&e.files[0]){var fr=new FileReader();fr.onload=function(){var t=$('#br');if(t){t.value=String(fr.result||'');setMsg('File dibaca. Ketuk Pulihkan dari teks.')}};fr.onerror=function(){setMsg('File tidak bisa dibaca.')};fr.readAsText(e.files[0])}});
+document.addEventListener('visibilitychange',function(){if(document.hidden){wasUnl=unl;unl=false}else{if(S.pin&&wasUnl&&['hari','uang','riwayat','setelan'].indexOf(S.tab)>-1)render();wasUnl=false;chk()}});
+(function(){var rb=document.createElement('div');rb.id='rbar';document.body.appendChild(rb)})();
+Object.keys(DAY).forEach(function(k){D[k]=DAY[k]});
+setInterval(chk,20000);chk();autoInit();
+Object.assign(D,{"Penyimpanan penuh":["Storage full","التخزين ممتلئ"],"Catatan terbaru belum tersimpan karena memori HP atau browser penuh. Kosongkan sedikit ruang di HP, lalu simpan file cadangan sekarang supaya datamu aman.":["Your latest notes were not saved because the phone or browser storage is full. Free up some space, then save a backup file now to keep your data safe.","لم تُحفظ أحدث ملاحظاتك لأن ذاكرة الهاتف أو المتصفح ممتلئة. وفّر بعض المساحة ثم احفظ ملف نسخة احتياطية الآن."],"Simpan file cadangan":["Save backup file","احفظ ملف النسخة الاحتياطية"],"Waktunya cadangan":["Time for a backup","حان وقت النسخ الاحتياطي"],"Datamu hanya ada di HP ini. Simpan file cadangan dua minggu sekali supaya aman kalau HP diganti atau hilang.":["Your data lives only on this phone. Save a backup file every two weeks so it stays safe if you change or lose your phone.","بياناتك موجودة على هذا الهاتف فقط. احفظ ملف نسخة احتياطية كل أسبوعين لتبقى آمنة إن غيّرت هاتفك أو فقدته."],"Nanti saja":["Later","لاحقًا"]});
+render();
+</script>
+<script>
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
