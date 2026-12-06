@@ -21,7 +21,7 @@ SETELAH TAYANG, UJI DULU DI HP
 1. Buka alamatnya di Chrome. Pilih bahasa dan lewati panduan awal.
 2. Menu titik tiga > Instal aplikasi. Pastikan ikon tunas muncul di layar utama.
 3. Matikan internet, buka aplikasinya: harus tetap terbuka.
-4. Tulis satu catatan, Riwayat > Simpan file, lalu coba pulihkan dari file itu.
+4. Tulis satu catatan, Lainnya > Riwayat > Cadangan data > Simpan file, lalu coba pulihkan dari file itu.
 
 SAAT MENJUAL (Lynk/Gumroad)
 - Produk yang dikirim ke pembeli: alamat web aplikasi + alamat panduan.html.
